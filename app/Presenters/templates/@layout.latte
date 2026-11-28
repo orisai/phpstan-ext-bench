@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html>
+<head><title>{$appName} {ifset title}{include title|stripHtml}{/ifset}</title></head>
+<body>
+	{control menu}
+	<div n:foreach="$flashes as $flash" class="flash {$flash->type}">{$flash->message}</div>
+	{include content}
+	<footer>{$year}</footer>
+</body>
+</html>

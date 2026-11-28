@@ -1,0 +1,7 @@
+{form form, class: 'ajax'}
+	<ul n:if="$form->hasErrors()"><li n:foreach="$form->errors as $error">{$error}</li></ul>
+	<div>{label f138x0 /}{input f138x0}</div>
+	<div>{label f138x1 /}{input f138x1}</div>
+	<div>{label f138x2 /}{input f138x2}</div>
+	{input send}
+{/form}

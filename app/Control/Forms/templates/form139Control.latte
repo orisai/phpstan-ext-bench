@@ -1,0 +1,8 @@
+{form form, class: 'ajax'}
+	<ul n:if="$form->hasErrors()"><li n:foreach="$form->errors as $error">{$error}</li></ul>
+	
+	{input title139}
+	{foreach $form['rows']->getContainers() as $id => $row}{formContainer rows-$id}{input remove}{/formContainer}{/foreach}
+	{input rows-add}
+	{input save}
+{/form}

@@ -1,0 +1,7 @@
+{block content}
+	<div n:snippet="detail">
+		<h1>{$entity->getName()}</h1>
+		<p>{$entity->getCode()}</p>
+		<ul><li n:foreach="$related as $r">{$r->getName()}</li></ul>
+	</div>
+{/block}

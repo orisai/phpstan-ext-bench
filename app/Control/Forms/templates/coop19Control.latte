@@ -1,0 +1,17 @@
+{form form}
+	{input type}
+	<div n:class="'group', $form[person][title]->hasErrors() ? 'has-error'">{label person-title/}{input person-title}{inputError person-title}</div>
+	<div n:class="$form[person][name]->hasErrors() ? 'has-error'">{label person-name/}{input person-name}</div>
+	<div n:ifset="$form[maiden_name]" n:class="$form[maiden_name]->hasErrors() ? 'has-error'">{label maiden_name/}{input maiden_name}</div>
+	<div n:class="$form[birthday]->hasErrors() ? 'has-error'">{label birthday/}{input birthday}</div>
+	{input address-street}
+	{input address-city}
+	<div n:class="$form[c19x0]->hasErrors() ? 'has-error'">{label c19x0 /}{input c19x0}</div>
+	<div n:class="$form[c19x1]->hasErrors() ? 'has-error'">{label c19x1 /}{input c19x1}</div>
+	<div n:class="$form[c19x2]->hasErrors() ? 'has-error'">{label c19x2 /}{input c19x2}</div>
+	<div n:class="$form[c19x3]->hasErrors() ? 'has-error'">{label c19x3 /}{input c19x3}</div>
+	<div n:class="$form[c19x4]->hasErrors() ? 'has-error'">{label c19x4 /}{input c19x4}</div>
+	{input extra-note}
+	<div n:ifset="$form[c19sk]">{input c19sk}</div>
+	{input send}
+{/form}

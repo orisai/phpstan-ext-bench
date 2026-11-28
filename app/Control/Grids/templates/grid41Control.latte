@@ -1,0 +1,14 @@
+<div class="grid">
+	{form filter}
+		{input q}
+		{foreach $columns as $name => $label}{input "show_$name"}{/foreach}
+		{input filter}
+	{/form}
+	<table n:snippet="rows">
+		<tr n:foreach="$rows as $row">
+			<td n:foreach="$columns as $name => $label">{$row[$name] ?? ''}</td>
+			<td><a n:href="delete!, id: $iterator->counter" class="ajax">x</a></td>
+		</tr>
+	</table>
+	<a n:href="page!, page: $page + 1">next</a>
+</div>

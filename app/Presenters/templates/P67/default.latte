@@ -1,0 +1,13 @@
+{block title}List 67{/block}
+{block content}
+	{form searchForm}
+		{input q}
+		{ifset $form['order']}{input order}{/ifset}
+		{input search}
+	{/form}
+	<ul n:snippet="items">
+		<li n:foreach="$items as $item">{$item->getName()} <a n:href="edit, id: $iterator->counter">edit</a> <a n:href="delete!, id: $iterator->counter">x</a></li>
+	</ul>
+	{snippet grid}{control grid}{/snippet}
+	{control create}
+{/block}
