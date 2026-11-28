@@ -1,0 +1,79 @@
+name: "Library updated"
+
+# The newest 1.x-dev of both libraries against the snapshot in expected/. A failure is the signal that a library
+# change altered the answers on this application: see "When the findings change" in README.md.
+on:
+  schedule:
+    - cron: "0 5 * * *" # At 05:00 every day
+  workflow_dispatch:
+    inputs: {}
+  repository_dispatch:
+    types: [ "library-updated" ]
+
+concurrency:
+  group: "${{ github.workflow }}"
+  cancel-in-progress: false
+
+permissions:
+  contents: "read"
+
+jobs:
+  findings:
+    name: "Findings with the newest libraries"
+    runs-on: "${{ matrix.operating-system }}"
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - operating-system: "ubuntu-latest"
+            php-version: "8.4"
+
+    steps:
+      - name: "Checkout"
+        uses: "actions/checkout@v7"
+
+      - name: "PHP"
+        uses: "orisai/github-workflows/.github/actions/setup-php@v1"
+        with:
+          version: "${{ matrix.php-version }}"
+          token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: "Composer"
+        uses: "orisai/github-workflows/.github/actions/setup-composer@v1"
+        with:
+          command: "make install PHP=php"
+
+      - name: "Update the libraries"
+        env:
+          CLIENT_PAYLOAD: "${{ toJSON(github.event.client_payload) }}"
+        run: |
+          composer update orisai/phpstan-nette orisai/phpstan-spaghetti --no-interaction --no-progress --prefer-dist
+          {
+            echo "## Libraries"
+            echo
+            if [ "$GITHUB_EVENT_NAME" = repository_dispatch ]; then
+              echo "Triggered by: \`$CLIENT_PAYLOAD\`"
+              echo
+            fi
+            composer show orisai/phpstan-nette orisai/phpstan-spaghetti --format=text | sed 's/^/    /'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Findings"
+        run: "make check-findings PHP=php"
+
+      - name: "Findings diff"
+        if: "${{ failure() }}"
+        run: "tools/ci/summary-diff.sh 'The newest libraries changed the findings'"
+
+      - name: "Upload findings"
+        uses: "actions/upload-artifact@v7"
+        if: "${{ failure() }}"
+        with:
+          name: "findings-newest-libraries"
+          path: |
+            composer.lock
+            var/findings
+            var/findings.diff
+            var/findings-run.err
+          if-no-files-found: "ignore"

@@ -1,0 +1,91 @@
+name: "CI"
+
+on:
+  pull_request:
+    types: [ "opened", "synchronize", "edited", "reopened" ]
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+    inputs: {}
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: "read"
+
+jobs:
+  tooling:
+    name: "Tooling"
+    runs-on: "${{ matrix.operating-system }}"
+
+    if: |
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - operating-system: "ubuntu-latest"
+
+    steps:
+      - name: "Checkout"
+        uses: "actions/checkout@v7"
+
+      - name: "ShellCheck"
+        run: "make shellcheck"
+
+  application:
+    name: "Application and findings"
+    runs-on: "${{ matrix.operating-system }}"
+
+    if: |
+      github.event_name != 'pull_request'
+      || github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+
+    # The locked libraries: the snapshot in expected/ was taken with them.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - operating-system: "ubuntu-latest"
+            php-version: "8.4"
+
+    steps:
+      - name: "Checkout"
+        uses: "actions/checkout@v7"
+
+      - name: "PHP"
+        uses: "orisai/github-workflows/.github/actions/setup-php@v1"
+        with:
+          version: "${{ matrix.php-version }}"
+          token: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: "Composer"
+        uses: "orisai/github-workflows/.github/actions/setup-composer@v1"
+        with:
+          command: "make install PHP=php"
+
+      - name: "Generated application"
+        run: "make check-generated PHP=php"
+
+      - name: "Findings"
+        run: "make check-findings PHP=php"
+
+      - name: "Findings diff"
+        if: "${{ failure() }}"
+        run: "tools/ci/summary-diff.sh 'The findings differ from expected/ with the locked libraries'"
+
+      - name: "Upload findings"
+        uses: "actions/upload-artifact@v7"
+        if: "${{ failure() }}"
+        with:
+          name: "findings-${{ matrix.php-version }}"
+          path: |
+            var/findings
+            var/findings.diff
+            var/findings-run.err
+          if-no-files-found: "ignore"
