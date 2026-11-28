@@ -1,0 +1,7 @@
+# Generated application
+/app/** linguist-generated
+/lib/** linguist-generated
+/scripts/** linguist-generated
+/config/services.neon linguist-generated
+/container-loader.php linguist-generated
+/expected/** linguist-generated

@@ -1,0 +1,31 @@
+# The analysed application and the library's options. Included after the library, so these values win over its defaults.
+# Paths are relative to the working directory, which is the application's root.
+parameters:
+	phpVersion: 80400
+	level: 8
+	netteComponentModelDynamicReturnType: false
+	netteFormContainerValuesDynamicReturnType: false
+	orisai:
+		nette:
+			forms:
+				defaultContainerClass: Gen\Forms\AppContainer
+			dic:
+				containerLoader: %currentWorkingDirectory%/container-loader.php
+			latte:
+				enabled: true
+				discovery:
+					enabled: true
+					formulas:
+						Gen\Control\BaseControl: dirname-templates-lcfirst
+				templateFactoryContainerLoader: %currentWorkingDirectory%/container-loader.php
+	fileExtensions: [php, latte]
+	paths:
+		- %currentWorkingDirectory%/app
+		- %currentWorkingDirectory%/scripts
+	# The vendor-like data grid: read by the traces as vendor code, not analysed.
+	scanDirectories:
+		- %currentWorkingDirectory%/lib
+	tmpDir: %currentWorkingDirectory%/var/phpstan
+	reportUnmatchedIgnoredErrors: false
+	parallel:
+		maximumNumberOfProcesses: 8

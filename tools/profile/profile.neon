@@ -1,0 +1,5 @@
+# Tells the sampler which file is being analysed (included by tools/profile/profile.sh only).
+services:
+	-
+		class: OrisaiBenchmark\Profile\SamplerFileRule
+		tags: [phpstan.rules.rule]

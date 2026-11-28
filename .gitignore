@@ -1,0 +1,12 @@
+# IDE
+/.idea
+
+# Local agent notes
+/.superpowers
+/docs/superpowers
+
+# Composer
+/vendor
+
+# Generated (stores, logs, reports, the compiled DI container)
+/var

@@ -1,0 +1,8 @@
+# The third-party extensions the reference consumer runs next to the library, in the order phpstan/extension-installer
+# would include them, then PHPStan's bleeding edge. Included before the library.
+includes:
+	- ../vendor/phpstan/phpstan-deprecation-rules/rules.neon
+	- ../vendor/phpstan/phpstan-nette/extension.neon
+	- ../vendor/phpstan/phpstan-nette/rules.neon
+	- ../vendor/phpstan/phpstan-strict-rules/rules.neon
+	- ../vendor/phpstan/phpstan/conf/bleedingEdge.neon

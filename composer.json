@@ -1,0 +1,46 @@
+{
+	"name": "orisai/phpstan-ext-bench",
+	"description": "The shared benchmark and findings-snapshot application of orisai/phpstan-nette and orisai/phpstan-spaghetti",
+	"type": "project",
+	"license": "MPL-2.0",
+	"homepage": "https://github.com/orisai/phpstan-ext-bench",
+	"authors": [
+		{
+			"name": "Marek Bartoš",
+			"homepage": "https://github.com/mabar"
+		}
+	],
+	"require": {
+		"php": ">=8.4",
+		"kdyby/forms-replicator": "^3.0.1",
+		"latte/latte": "~3.1.10",
+		"nette/application": "~3.3.1",
+		"nette/component-model": "^4.0.2",
+		"nette/di": "^3.2.8",
+		"nette/forms": "~3.3.1",
+		"nette/http": "^3.4.2",
+		"nette/neon": "~3.4.10",
+		"nette/security": "^3.2.8",
+		"nette/utils": "^4.1.6"
+	},
+	"require-dev": {
+		"cweagans/composer-patches": "^1.7.0",
+		"orisai/phpstan-nette": "1.x-dev",
+		"orisai/phpstan-spaghetti": "1.x-dev",
+		"phpstan/phpstan": "^2.3.7",
+		"phpstan/phpstan-deprecation-rules": "^2.0.6",
+		"phpstan/phpstan-nette": "^2.0.15",
+		"phpstan/phpstan-strict-rules": "^2.1.2"
+	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
+	"config": {
+		"sort-packages": true,
+		"allow-plugins": {
+			"cweagans/composer-patches": true
+		}
+	},
+	"extra": {
+		"patches-file": "patches/composer-patches.json"
+	}
+}
