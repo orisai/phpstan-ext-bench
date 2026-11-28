@@ -51,7 +51,7 @@ The include scenarios, a fixed number whatever the size (the legacy scripts carr
 | `orisai.spaghetti.includedVariablePossiblyUndefined` | `includes/maybe{0,1,2}.php` define `$title` in a branch |
 | `orisai.spaghetti.includedVariableUndefined` | `includes/untitled{0,1}.php` do not define `$title` |
 | `orisai.spaghetti.headerVariableUnused` | `layout/box{0,1,2}.php` declare a variable they never read |
-| `orisai.spaghetti.headerVariableAssignType` | `layout/counter{0,1}.php` assign their `int $count` a string and `null` (the rule is not in the snapshot's library commit yet: the snapshot will gain two findings when it is) |
+| `orisai.spaghetti.headerVariableAssignType` | `layout/counter{0,1}.php` assign their `int $count` a string and `null` |
 | `orisai.spaghetti.includeNotDiscoverable` | `includes/router.php` includes from request data and `$_SERVER` |
 | `orisai.spaghetti.includedFileNotFound`, `includedFilePossiblyNotFound` | `includes/stale.php` |
 | `orisai.spaghetti.includeCycle` | `includes/cycle/` (plain includes); `includes/once/` is the same cycle through `require_once`, which is no cycle and reports nothing |
@@ -199,17 +199,17 @@ and file systems are then alike.
 
 ## Findings snapshot
 
-`expected/` holds the findings of the application at orisai/phpstan-nette 31ff0ca004141646c56be14eee0b8ba3ff6c45c9
-(31ff0ca) and orisai/phpstan-spaghetti 3823db80bdb071d79d4c1b60c53c798b7b055c54 (3823db8): 3,773 findings, one per
+`expected/` holds the findings of the application at orisai/phpstan-nette 4d73498ceede48c07e99860ca3a22701f41243a5
+(4d73498) and orisai/phpstan-spaghetti bd2ede534560e5f6453c09794218bac9e8812f44 (bd2ede5): 3,896 findings, one per
 line, sorted, paths relative to the application, a message spanning lines joined with a literal `\n`, the identifier
 in brackets. They are split by part (`tools/findings.php`), so a diff shows which part a change touched:
 
 | file | findings | what |
 |---|---:|---|
-| `expected/spaghetti.txt` | 557 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
+| `expected/spaghetti.txt` | 560 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
 | `expected/latte.txt` | 1,830 | everything in Latte templates |
 | `expected/nette.txt` | 181 | the other `orisai.nette.*` findings (forms, components) |
-| `expected/phpstan.txt` | 1,205 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
+| `expected/phpstan.txt` | 1,325 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
 
 `make check-findings` analyses from empty stores and diffs against `expected/`, a cheap differential check that a
 library change did not alter the answers on this application.
