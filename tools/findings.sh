@@ -21,6 +21,13 @@ log=$APP/var/findings-run
 rc=0
 run_phpstan "$log.out" "$log.err" "$log.usage" json || rc=$?
 check_exit "$rc" "$log.err"
+# Written aside first: a run that produced no findings output (a configuration error exits 1 like findings do) leaves
+# the output directory as it was.
+staging=$(mktemp -d "$APP/var/findings-staging.XXXXXX")
+chmod 755 "$staging"
+trap 'rm -rf "$staging"' EXIT
+"$PHP" "$ROOT/tools/findings.php" "$log.out" "$APP" "$TMP_DIR" "$staging"
 rm -rf "$output"
-"$PHP" "$ROOT/tools/findings.php" "$log.out" "$APP" "$TMP_DIR" "$output"
+mkdir -p "$(dirname "$output")"
+mv "$staging" "$output"
 echo "findings of $VARIANT_NAME written to $output"

@@ -112,7 +112,7 @@ dead-code configurations (`config/dead-code.neon`, `config/dic-dead-code.neon`) 
 | `make bench` | first, cold and warm runs, each `N` times, with `PROCESSES` parallel processes |
 | `make bench-debug` | first and cold runs, each `N` times, in one process with `--debug` |
 | `make compare A=<variant> B=<variant>` | the runs of `make bench` for two variants, interleaved A, B, A, B |
-| `make findings` | the sorted findings of a first run, written to `expected/` |
+| `make findings` | the sorted findings of a first run, written to `expected/` (left as it was when PHPStan produced no findings output, a configuration error for one) |
 | `make check-findings` | the findings of a first run written to `var/findings/`, then a diff against `expected/` (also in `var/findings.diff`) |
 | `make profile` | one sampled first (or `KIND=cold`) run in one process and its attribution by domain |
 | `make generate`, `make check-generated` | see [Generating](#generating) |

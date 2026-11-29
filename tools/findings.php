@@ -12,7 +12,11 @@ if ($argc !== 5) {
 }
 
 [, $json, $app, $tmpDir, $outDir] = $argv;
-$result = json_decode((string) file_get_contents($json), true, 512, JSON_THROW_ON_ERROR);
+$result = json_decode((string) file_get_contents($json), true);
+if (!is_array($result) || !isset($result['files'], $result['errors'])) {
+	fwrite(STDERR, "no PHPStan JSON output in $json, see the run's stderr next to it\n");
+	exit(1);
+}
 
 function part(string $path, string $identifier): string
 {
@@ -54,5 +58,5 @@ if (!is_dir($outDir)) {
 foreach ($lines as $part => $partLines) {
 	sort($partLines, SORT_STRING);
 	file_put_contents("$outDir/$part.txt", $partLines === [] ? '' : implode("\n", $partLines) . "\n");
-	printf("%6d %s\n", count($partLines), "$outDir/$part.txt");
+	printf("%6d %s\n", count($partLines), "$part.txt");
 }
