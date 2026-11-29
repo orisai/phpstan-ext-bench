@@ -8,7 +8,7 @@ class Repo264
 	/** @var array<int, Entity264> */
 	private array $items = [];
 
-	private ?Repo265 $next = null;
+	public ?Repo265 $next = null;
 
 	/**
 	 * @return list<Entity264>

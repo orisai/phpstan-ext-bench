@@ -8,7 +8,7 @@ class Repo365
 	/** @var array<int, Entity365> */
 	private array $items = [];
 
-	private ?Repo366 $next = null;
+	public ?Repo366 $next = null;
 
 	/**
 	 * @return list<Entity365>

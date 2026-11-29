@@ -8,7 +8,7 @@ class Repo404
 	/** @var array<int, Entity404> */
 	private array $items = [];
 
-	private ?Repo405 $next = null;
+	public ?Repo405 $next = null;
 
 	/**
 	 * @return list<Entity404>

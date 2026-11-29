@@ -200,16 +200,20 @@ and file systems are then alike.
 ## Findings snapshot
 
 `expected/` holds the findings of the application at orisai/phpstan-nette 4d73498ceede48c07e99860ca3a22701f41243a5
-(4d73498) and orisai/phpstan-spaghetti bd2ede534560e5f6453c09794218bac9e8812f44 (bd2ede5): 3,896 findings, one per
+(4d73498) and orisai/phpstan-spaghetti bd2ede534560e5f6453c09794218bac9e8812f44 (bd2ede5): 917 findings, one per
 line, sorted, paths relative to the application, a message spanning lines joined with a literal `\n`, the identifier
 in brackets. They are split by part (`tools/findings.php`), so a diff shows which part a change touched:
 
 | file | findings | what |
 |---|---:|---|
-| `expected/spaghetti.txt` | 560 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
-| `expected/latte.txt` | 1,830 | everything in Latte templates |
+| `expected/spaghetti.txt` | 261 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
+| `expected/latte.txt` | 150 | everything in Latte templates |
 | `expected/nette.txt` | 181 | the other `orisai.nette.*` findings (forms, components) |
-| `expected/phpstan.txt` | 1,325 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
+| `expected/phpstan.txt` | 325 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
+
+The findings PHPStan would repeat in every generated template are ignored in `phpstan/app.neon` except in one template
+each: the never read `$latteLabel` of `{label}` (kept in `form0Control.latte`) and the internal
+`Latte\Essential\CachingIterator` of `$iterator` (kept in `grid0Control.latte`).
 
 `make check-findings` analyses from empty stores and diffs against `expected/`, a cheap differential check that a
 library change did not alter the answers on this application.

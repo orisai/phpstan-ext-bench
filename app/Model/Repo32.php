@@ -8,7 +8,7 @@ class Repo32
 	/** @var array<int, Entity32> */
 	private array $items = [];
 
-	private ?Repo33 $next = null;
+	public ?Repo33 $next = null;
 
 	/**
 	 * @return list<Entity32>

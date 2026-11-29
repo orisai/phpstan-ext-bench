@@ -8,7 +8,7 @@ class Repo140
 	/** @var array<int, Entity140> */
 	private array $items = [];
 
-	private ?Repo141 $next = null;
+	public ?Repo141 $next = null;
 
 	/**
 	 * @return list<Entity140>

@@ -27,5 +27,23 @@ parameters:
 		- %currentWorkingDirectory%/lib
 	tmpDir: %currentWorkingDirectory%/var/phpstan
 	reportUnmatchedIgnoredErrors: false
+	# Findings repeated in every generated template; one template of each keeps them in the snapshot (form0Control.latte,
+	# grid0Control.latte).
+	ignoreErrors:
+		-
+			message: '#^Variable \$latteLabel is never read\.$#'
+			identifier: variable.unused
+			paths:
+				- '%currentWorkingDirectory%/app/Control/Forms/templates/form[1-9]*Control.latte'
+				- '%currentWorkingDirectory%/app/Control/Forms/templates/coop*Control.latte'
+		-
+			message: '#internal class Latte\\Essential\\CachingIterator\b#'
+			identifiers:
+				- property.internalClass
+				- new.internalClass
+				- method.internalClass
+			paths:
+				- '%currentWorkingDirectory%/app/Control/Grids/templates/grid[1-9]*Control.latte'
+				- '%currentWorkingDirectory%/app/Presenters/templates/*/default.latte'
 	parallel:
 		maximumNumberOfProcesses: 8

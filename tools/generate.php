@@ -912,7 +912,7 @@ $repoCount = max(1, intdiv($M, 2));
 for ($i = 0; $i < $M; $i++) {
 	if ($i < $repoCount) {
 		$e = "Entity$i";
-		$code = "<?php declare(strict_types = 1);\n\nnamespace Gen\\Model;\n\nclass Repo$i\n{\n\n\t/** @var array<int, $e> */\n\tprivate array \$items = [];\n\n\tprivate ?Repo" . (($i + 1) % $repoCount) . " \$next = null;\n\n";
+		$code = "<?php declare(strict_types = 1);\n\nnamespace Gen\\Model;\n\nclass Repo$i\n{\n\n\t/** @var array<int, $e> */\n\tprivate array \$items = [];\n\n\tpublic ?Repo" . (($i + 1) % $repoCount) . " \$next = null;\n\n";
 		$code .= "\t/**\n\t * @return list<$e>\n\t */\n\tpublic function findAll(): array\n\t{\n\t\treturn array_values(\$this->items);\n\t}\n\n";
 		$code .= "\tpublic function find(int \$id): ?$e\n\t{\n\t\treturn \$this->items[\$id] ?? null;\n\t}\n\n";
 		$code .= "\tpublic function save(string \$name): $e\n\t{\n\t\t\$entity = new $e();\n\t\t\$entity->setName(\$name);\n\t\t\$this->items[] = \$entity;\n\n\t\treturn \$entity;\n\t}\n\n";
@@ -1045,7 +1045,11 @@ for ($k = 0; $k < $SV; $k++) {
 		switch ($f % 3) {
 			case 0:
 				$fields[] = "\t\t\$form->addText('t{$k}x$f', 'Text $f')\n\t\t\t->setHtmlAttribute('class', 'wide')\n\t\t\t->setRequired('Fill text $f.');";
-				$reads[] = "<td><?php echo \$form['t{$k}x$f']->getControlPart(); ?></td><td><?php echo \$form['t{$k}x$f']->getLabelPart()->addClass('title'); ?></td>";
+				// One unguarded label of a nullable type is kept: the control type it reports is the forms trace's answer.
+				$label = $k === 0 && $f === 0
+					? "\$form['t{$k}x$f']->getLabelPart()->addClass('title')"
+					: "(\$label = \$form['t{$k}x$f']->getLabelPart()) !== null ? \$label->addClass('title') : ''";
+				$reads[] = "<td><?php echo \$form['t{$k}x$f']->getControlPart(); ?></td><td><?php echo $label; ?></td>";
 				break;
 			case 1:
 				$fields[] = "\t\t\$form->addCheckbox('c{$k}x$f', 'Flag $f')\n\t\t\t->addCondition(\$form::Equal, true)\n\t\t\t->toggle('box-$f');";

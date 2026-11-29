@@ -8,7 +8,7 @@ class Repo232
 	/** @var array<int, Entity232> */
 	private array $items = [];
 
-	private ?Repo233 $next = null;
+	public ?Repo233 $next = null;
 
 	/**
 	 * @return list<Entity232>

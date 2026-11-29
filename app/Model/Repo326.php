@@ -8,7 +8,7 @@ class Repo326
 	/** @var array<int, Entity326> */
 	private array $items = [];
 
-	private ?Repo327 $next = null;
+	public ?Repo327 $next = null;
 
 	/**
 	 * @return list<Entity326>
