@@ -29,7 +29,7 @@ fi
 VARIANTS=("$@")
 for variant in "${VARIANTS[@]}"; do
 	resolve_variant "$variant"
-	echo "variant $VARIANT_NAME: phpstan-nette ${NETTE_LIB:-$ROOT/vendor/orisai/phpstan-nette}, phpstan-spaghetti ${SPAGHETTI_LIB:-$ROOT/vendor/orisai/phpstan-spaghetti}"
+	echo "variant $VARIANT_NAME: phpstan-trace ${TRACE_LIB:-$ROOT/vendor/orisai/phpstan-trace}, phpstan-nette ${NETTE_LIB:-$ROOT/vendor/orisai/phpstan-nette}, phpstan-spaghetti ${SPAGHETTI_LIB:-$ROOT/vendor/orisai/phpstan-spaghetti}"
 done
 
 echo "application $APP, $MODE, $(nproc) CPUs, $PHP"

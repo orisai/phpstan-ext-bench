@@ -51,6 +51,30 @@ final class Sampler
 			return self::$classCache[$key] = ['spaghetti', 'spaghetti'];
 		}
 
+		if (strncmp($class, 'OriPhpstan\\Trace\\', 17) === 0) {
+			$rel = str_replace('\\', '/', substr($class, 17));
+			$m = static fn (string $re): bool => preg_match($re, $rel) === 1;
+			if ($m('#^Compose/(PathState|Flow)$#') && in_array($fn, ['joinedWith', 'joinedApart', 'unionLocals', 'add', 'addAll', 'absorb', 'absorbExits'], true)) {
+				$leaf = 'core:join';
+			} elseif ($m('#^Compose/#')) {
+				$leaf = 'core:compose';
+			} elseif ($m('#^Summary/(SummaryBuilder|MethodSummary|BodyNodes|ScopeAccess)$#')) {
+				$leaf = 'core:summary';
+			} elseif ($m('#^Summary/MethodSummaries$#')) {
+				$leaf = 'core:summaries-index';
+			} elseif ($m('#^Parse/#')) {
+				$leaf = 'core:parse';
+			} elseif ($m('#^Dispatch/#')) {
+				$leaf = 'core:dispatch';
+			} elseif ($m('#^Support/FileHashes$#')) {
+				$leaf = 'store:hash';
+			} else {
+				$leaf = 'core:other';
+			}
+
+			return self::$classCache[$key] = [null, $leaf];
+		}
+
 		if (strncmp($class, 'OriPhpstan\\Nette\\', 17) !== 0) {
 			return self::$classCache[$key] = [null, null];
 		}
@@ -60,20 +84,6 @@ final class Sampler
 		$domain = null;
 		if ($m('#^Prof/#')) {
 			$leaf = 'prof';
-		} elseif ($m('#^Tracing/Compose/(PathState|Flow)$#') && in_array($fn, ['joinedWith', 'joinedApart', 'unionLocals', 'add', 'addAll', 'absorb', 'absorbExits'], true)) {
-			$leaf = 'core:join';
-		} elseif ($m('#^Tracing/Compose/#')) {
-			$leaf = 'core:compose';
-		} elseif ($m('#^Tracing/Summary/(SummaryBuilder|MethodSummary|BodyNodes|ScopeAccess)$#')) {
-			$leaf = 'core:summary';
-		} elseif ($m('#^Tracing/Summary/MethodSummaries$#')) {
-			$leaf = 'core:summaries-index';
-		} elseif ($m('#^Tracing/Parse/#')) {
-			$leaf = 'core:parse';
-		} elseif ($m('#^Tracing/Dispatch/#')) {
-			$leaf = 'core:dispatch';
-		} elseif ($m('#^Tracing/#')) {
-			$leaf = 'core:other';
 		} elseif ($m('#^(NetteTracing/ComponentTree/ComponentTreeState|Forms/Tracing/FormsTraceState|Forms/Tracing/FieldRecord|Latte/Bridge/Tracing/(TemplateTraceState|TemplateRegistry)|Component/Tracing/AttachmentTraceState)$#') && in_array($fn, ['joinedWith', 'joinedApart', 'covers'], true)) {
 			$leaf = 'core:join';
 		} elseif ($m('#^NetteTracing/ComponentTree/#')) {
@@ -132,8 +142,6 @@ final class Sampler
 			$domain = $leaf = 'latte-component';
 		} elseif ($m('#^(Dic|DicTracing)/#')) {
 			$domain = $leaf = 'dic';
-		} elseif ($m('#^Support/FileHashes$#')) {
-			$leaf = 'store:hash';
 		} else {
 			$leaf = 'lib-other:' . explode('/', $rel)[0];
 		}
@@ -223,7 +231,7 @@ final class Sampler
 				continue;
 			}
 
-			if ($class === 'OriPhpstan\\Nette\\Tracing\\Compose\\Composer') {
+			if ($class === 'OriPhpstan\\Trace\\Compose\\Composer') {
 				$inComposer = true;
 			}
 

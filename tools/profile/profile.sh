@@ -34,7 +34,7 @@ run_phpstan "$log.out" "$log.err" "$log.usage" raw "SAMPLER_OUT=$log.smp" "SAMPL
 check_exit "$rc" "$log.err"
 read -r wall user sys rss < <(tail -n 1 "$log.usage")
 {
-	echo "variant $VARIANT_NAME: phpstan-nette ${NETTE_LIB:-$ROOT/vendor/orisai/phpstan-nette}, phpstan-spaghetti ${SPAGHETTI_LIB:-$ROOT/vendor/orisai/phpstan-spaghetti}"
+	echo "variant $VARIANT_NAME: phpstan-trace ${TRACE_LIB:-$ROOT/vendor/orisai/phpstan-trace}, phpstan-nette ${NETTE_LIB:-$ROOT/vendor/orisai/phpstan-nette}, phpstan-spaghetti ${SPAGHETTI_LIB:-$ROOT/vendor/orisai/phpstan-spaghetti}"
 	echo "application $APP, $KIND run, 1 process, --debug, sampled every $SAMPLER_US us"
 	echo "wall $wall s, user $user s, sys $sys s, peak $((rss / 1024)) MB, $(findings_of "$log.out" | wc -l) findings, load1 $load before, $(load1) after"
 	"$PHP" "$ROOT/tools/profile/report.php" "$log".smp.*.json

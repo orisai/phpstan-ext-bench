@@ -1,7 +1,9 @@
 # The benchmark's configuration with the installed libraries. tools/lib.sh builds the same list around library checkouts
-# (LIB=<path>), so keep the libraries' files in sync with NETTE_CONFIGS and SPAGHETTI_CONFIGS there.
+# (LIB=<path>), so keep the libraries' files in sync with TRACE_CONFIGS, NETTE_CONFIGS and SPAGHETTI_CONFIGS there.
+# The libraries' configurations leave out the tracing core's (PHPStan rejects a file included twice): it comes first.
 includes:
 	- phpstan/extensions.neon
+	- vendor/orisai/phpstan-trace/extension.neon
 	- vendor/orisai/phpstan-nette/extension.neon
 	- vendor/orisai/phpstan-spaghetti/extension.neon
 	- phpstan/app.neon

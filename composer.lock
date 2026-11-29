@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c016fade8654aa36a4f921e98b2316f4",
+    "content-hash": "290d61f69ae2eb9eef361119d5212f73",
     "packages": [
         {
             "name": "kdyby/forms-replicator",
@@ -1138,12 +1138,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-nette.git",
-                "reference": "9ee9706092ddd9dadb15927b2e48582911707b86"
+                "reference": "c2c4bb5493bf969e94b88236185b5dbed1afc75c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/9ee9706092ddd9dadb15927b2e48582911707b86",
-                "reference": "9ee9706092ddd9dadb15927b2e48582911707b86",
+                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/c2c4bb5493bf969e94b88236185b5dbed1afc75c",
+                "reference": "c2c4bb5493bf969e94b88236185b5dbed1afc75c",
                 "shasum": ""
             },
             "require": {
@@ -1154,6 +1154,7 @@
                 "nette/forms": "^3.1.15",
                 "nette/schema": "^1.2.0",
                 "nette/utils": "^3.2.0 || ^4.0.0",
+                "orisai/phpstan-trace": "1.x-dev",
                 "php": "7.4 - 8.6",
                 "phpstan/phpstan": "^2.3.6",
                 "symfony/polyfill-php80": "^1.20"
@@ -1173,7 +1174,7 @@
                 "nikic/php-parser": "^5.9.0",
                 "orisai/coding-standard": "^3.0.0",
                 "phpat/phpat": "^0.11.10",
-                "phpstan/extension-installer": "^1.0.0",
+                "phpstan/extension-installer": "^1.4.0",
                 "phpstan/phpstan-deprecation-rules": "^2.0.5",
                 "phpstan/phpstan-nette": "^2.0.15",
                 "phpstan/phpstan-phpunit": "^2.1.2",
@@ -1195,7 +1196,12 @@
                         "extension.neon"
                     ]
                 },
-                "patches-file": "patches/composer-dev-patches.json"
+                "patches-file": "patches/composer-dev-patches.json",
+                "phpstan/extension-installer": {
+                    "ignore": [
+                        "orisai/phpstan-trace"
+                    ]
+                }
             },
             "autoload": {
                 "psr-4": {
@@ -1228,7 +1234,7 @@
                 "issues": "https://github.com/orisai/phpstan-nette/issues",
                 "source": "https://github.com/orisai/phpstan-nette/tree/v1.x"
             },
-            "time": "2026-11-29T03:31:28+00:00"
+            "time": "2026-11-29T19:15:56+00:00"
         },
         {
             "name": "orisai/phpstan-spaghetti",
@@ -1236,16 +1242,16 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-spaghetti.git",
-                "reference": "7ec741ed74799bee610bcf8333d72ab853472a19"
+                "reference": "bb83e66f654e95f050d581886ec85d5e7a91709a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-spaghetti/zipball/7ec741ed74799bee610bcf8333d72ab853472a19",
-                "reference": "7ec741ed74799bee610bcf8333d72ab853472a19",
+                "url": "https://api.github.com/repos/orisai/phpstan-spaghetti/zipball/bb83e66f654e95f050d581886ec85d5e7a91709a",
+                "reference": "bb83e66f654e95f050d581886ec85d5e7a91709a",
                 "shasum": ""
             },
             "require": {
-                "orisai/phpstan-nette": "1.x-dev",
+                "orisai/phpstan-trace": "1.x-dev",
                 "php": "7.4 - 8.6",
                 "phpstan/phpstan": "^2.3.6"
             },
@@ -1253,6 +1259,7 @@
                 "brianium/paratest": "^6.3.0",
                 "nikic/php-parser": "^5.9.0",
                 "orisai/coding-standard": "^3.0.0",
+                "orisai/phpstan-nette": "1.x-dev",
                 "phpstan/extension-installer": "^1.4.0",
                 "phpstan/phpstan-deprecation-rules": "^2.0.5",
                 "phpstan/phpstan-phpunit": "^2.0.6",
@@ -1306,7 +1313,74 @@
                 "issues": "https://github.com/orisai/phpstan-spaghetti/issues",
                 "source": "https://github.com/orisai/phpstan-spaghetti/tree/v1.x"
             },
-            "time": "2026-11-29T02:35:22+00:00"
+            "time": "2026-11-29T19:56:18+00:00"
+        },
+        {
+            "name": "orisai/phpstan-trace",
+            "version": "v1.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/orisai/phpstan-trace.git",
+                "reference": "a8118fda030c549058e3d453629435af8c4eb11c"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/a8118fda030c549058e3d453629435af8c4eb11c",
+                "reference": "a8118fda030c549058e3d453629435af8c4eb11c",
+                "shasum": ""
+            },
+            "require": {
+                "php": "7.4 - 8.6",
+                "phpstan/phpstan": "^2.3.6"
+            },
+            "require-dev": {
+                "brianium/paratest": "^6.3.0",
+                "nikic/php-parser": "^5.9.0",
+                "orisai/coding-standard": "^3.0.0",
+                "phpstan/extension-installer": "^1.4.0",
+                "phpstan/phpstan-deprecation-rules": "^2.0.5",
+                "phpstan/phpstan-phpunit": "^2.0.6",
+                "phpstan/phpstan-strict-rules": "^2.1.1",
+                "phpunit/phpunit": "^9.5.0",
+                "staabm/annotate-pull-request-from-checkstyle": "^1.7.0"
+            },
+            "default-branch": true,
+            "type": "phpstan-extension",
+            "extra": {
+                "phpstan": {
+                    "includes": [
+                        "extension.neon"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "OriPhpstan\\Trace\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MPL-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Marek Bartoš",
+                    "homepage": "https://github.com/mabar"
+                }
+            ],
+            "description": "Path-sensitive tracing of PHP code for PHPStan extensions",
+            "homepage": "https://github.com/orisai/phpstan-trace",
+            "keywords": [
+                "PHPStan",
+                "orisai",
+                "static-analysis",
+                "tracing"
+            ],
+            "support": {
+                "issues": "https://github.com/orisai/phpstan-trace/issues",
+                "source": "https://github.com/orisai/phpstan-trace/tree/v1.x"
+            },
+            "time": "2026-11-29T19:03:23+00:00"
         },
         {
             "name": "phpstan/phpstan",
@@ -1627,7 +1701,8 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "orisai/phpstan-nette": 20,
-        "orisai/phpstan-spaghetti": 20
+        "orisai/phpstan-spaghetti": 20,
+        "orisai/phpstan-trace": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,

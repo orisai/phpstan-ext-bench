@@ -6,16 +6,18 @@
 #   PROCESSES=<n>    PHPStan's parallel processes (default 8); DEBUG=1 runs one process with --debug instead
 #   PHP=<binary>     default php8.4
 #
-# A variant is "vendor" (both libraries from vendor/ through phpstan.neon) or the paths of library checkouts, separated
-# by commas: each one of orisai/phpstan-nette or orisai/phpstan-spaghetti (told apart by its extension.neon), used
-# instead of the installed one, which stays in place for the other library. Each variant of each application has its
-# own PHPStan tmpDir, var/tmp/<variant id>, so the stores of two variants never mix.
+# A variant is "vendor" (the libraries from vendor/ through phpstan.neon) or the paths of library checkouts, separated
+# by commas: each one of orisai/phpstan-trace, orisai/phpstan-nette or orisai/phpstan-spaghetti (told apart by its
+# extension.neon), used instead of the installed one, which stays in place for the libraries not named. Each variant
+# of each application has its own PHPStan tmpDir, var/tmp/<variant id>, so the stores of two variants never mix.
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 APP=$(cd "${APP:-$ROOT}" && pwd)
 PROCESSES=${PROCESSES:-8}
 DEBUG=${DEBUG:-0}
 PHP=${PHP:-php8.4}
+# The libraries' configurations leave out the tracing core's (PHPStan rejects a file included twice): it comes first.
+TRACE_CONFIGS=(extension.neon)
 NETTE_CONFIGS=(extension.neon)
 SPAGHETTI_CONFIGS=(extension.neon)
 # PHPStan changes its output when it detects an agent; every run is started as a human's would be.
@@ -37,9 +39,11 @@ php_settings() {
 		-d pcov.enabled=0 -d "extension=$turbo" -d "phpstan_turbo.extension_path=$turbo")
 }
 
-# Sets NETTE_LIB and SPAGHETTI_LIB (empty for the installed one), VARIANT_ID and VARIANT_NAME for a variant argument.
+# Sets TRACE_LIB, NETTE_LIB and SPAGHETTI_LIB (empty for the installed one), VARIANT_ID and VARIANT_NAME for a variant
+# argument.
 resolve_variant() {
 	local path paths dir names=() ids=()
+	TRACE_LIB=
 	NETTE_LIB=
 	SPAGHETTI_LIB=
 	if [ "$1" = vendor ]; then
@@ -58,6 +62,8 @@ resolve_variant() {
 		dir=$(cd "$path" && pwd)
 		if grep -qF 'OriPhpstan\Spaghetti\Includes' "$dir/extension.neon"; then
 			SPAGHETTI_LIB=$dir
+		elif grep -qF 'orisai.trace.configuration:' "$dir/extension.neon"; then
+			TRACE_LIB=$dir
 		else
 			NETTE_LIB=$dir
 		fi
@@ -73,8 +79,10 @@ resolve_variant() {
 
 # Writes the configuration of the resolved variant to $CONF; extra includes are given as arguments.
 write_config() {
-	local tag=$1 include nette=$ROOT/vendor/orisai/phpstan-nette spaghetti=$ROOT/vendor/orisai/phpstan-spaghetti
+	local tag=$1 include trace=$ROOT/vendor/orisai/phpstan-trace nette=$ROOT/vendor/orisai/phpstan-nette
+	local spaghetti=$ROOT/vendor/orisai/phpstan-spaghetti
 	shift
+	[ -n "$TRACE_LIB" ] && trace=$TRACE_LIB
 	[ -n "$NETTE_LIB" ] && nette=$NETTE_LIB
 	[ -n "$SPAGHETTI_LIB" ] && spaghetti=$SPAGHETTI_LIB
 	TMP_DIR=$APP/var/tmp/$VARIANT_ID
@@ -83,6 +91,9 @@ write_config() {
 	{
 		echo 'includes:'
 		echo "	- $ROOT/phpstan/extensions.neon"
+		for include in "${TRACE_CONFIGS[@]}"; do
+			echo "	- $trace/$include"
+		done
 		for include in "${NETTE_CONFIGS[@]}"; do
 			echo "	- $nette/$include"
 		done
@@ -129,7 +140,8 @@ run_phpstan() {
 	(
 		ulimit -s 262144
 		cd "$APP" || exit 2
-		env "${unset[@]}" PHPSTAN_RESTART=manual "BENCH_NETTE_LIB=$NETTE_LIB" "BENCH_SPAGHETTI_LIB=$SPAGHETTI_LIB" "$@" \
+		env "${unset[@]}" PHPSTAN_RESTART=manual \
+			"BENCH_TRACE_LIB=$TRACE_LIB" "BENCH_NETTE_LIB=$NETTE_LIB" "BENCH_SPAGHETTI_LIB=$SPAGHETTI_LIB" "$@" \
 			/usr/bin/time -f '%e %U %S %M' -o "$usage" \
 			"$PHP" "${PHP_SETTINGS[@]}" "$ROOT/vendor/phpstan/phpstan/phpstan.phar" analyse -c "$CONF" \
 			--no-progress "--error-format=$format" --memory-limit=-1 --autoload-file="$ROOT/tools/autoload.php" \
