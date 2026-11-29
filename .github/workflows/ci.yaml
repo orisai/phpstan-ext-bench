@@ -69,6 +69,17 @@ jobs:
         with:
           command: "make install PHP=php"
 
+      - name: "Libraries"
+        run: |
+          set -o pipefail
+          {
+            echo "## Libraries (locked)"
+            echo
+            for package in orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti; do
+              composer show "$package" --format=json | jq -r '"    \(.name) \(.versions[0]) \(.source.reference)"'
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: "Generated application"
         run: "make check-generated PHP=php"
 

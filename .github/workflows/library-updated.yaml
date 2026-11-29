@@ -1,7 +1,8 @@
 name: "Library updated"
 
-# The newest 1.x-dev of both libraries against the snapshot in expected/. A failure is the signal that a library
-# change altered the answers on this application: see "When the findings change" in README.md.
+# The newest 1.x-dev of the libraries (orisai/phpstan-trace, orisai/phpstan-nette, orisai/phpstan-spaghetti) against
+# the snapshot in expected/. A failure is the signal that a library change altered the answers on this application: see
+# "When the findings change" in README.md.
 on:
   schedule:
     - cron: "0 5 * * *" # At 05:00 every day
@@ -46,18 +47,24 @@ jobs:
 
       - name: "Update the libraries"
         env:
-          CLIENT_PAYLOAD: "${{ toJSON(github.event.client_payload) }}"
+          DISPATCH_LIBRARY: "${{ github.event.client_payload.library }}"
+          DISPATCH_SHA: "${{ github.event.client_payload.sha }}"
         run: |
-          composer update orisai/phpstan-nette orisai/phpstan-spaghetti --no-interaction --no-progress --prefer-dist
+          set -o pipefail
+          composer update orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti --no-interaction --no-progress --prefer-dist
           {
             echo "## Libraries"
             echo
             if [ "$GITHUB_EVENT_NAME" = repository_dispatch ]; then
-              echo "Triggered by: \`$CLIENT_PAYLOAD\`"
-              echo
+              echo "Triggered by a push to \`${DISPATCH_LIBRARY:-(no library in the payload)}\` at \`${DISPATCH_SHA:-(no sha in the payload)}\`"
+            else
+              echo "Triggered by: $GITHUB_EVENT_NAME"
             fi
-            composer show orisai/phpstan-nette orisai/phpstan-spaghetti --format=text | sed 's/^/    /'
-          } >> "$GITHUB_STEP_SUMMARY"
+            echo
+            for package in orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti; do
+              composer show "$package" --format=json | jq -r '"    \(.name) \(.versions[0]) \(.source.reference)"'
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: "Findings"
         run: "make check-findings PHP=php"
