@@ -200,7 +200,7 @@ and file systems are then alike.
 ## Findings snapshot
 
 `expected/` holds the findings of the application at orisai/phpstan-nette 9ee9706092ddd9dadb15927b2e48582911707b86
-(9ee9706) and orisai/phpstan-spaghetti 7ec741ed74799bee610bcf8333d72ab853472a19 (7ec741e): 797 findings, one per
+(9ee9706) and orisai/phpstan-spaghetti 7ec741ed74799bee610bcf8333d72ab853472a19 (7ec741e): 677 findings, one per
 line, sorted, paths relative to the application, a message spanning lines joined with a literal `\n`, the identifier
 in brackets. They are split by part (`tools/findings.php`), so a diff shows which part a change touched:
 
@@ -209,7 +209,7 @@ in brackets. They are split by part (`tools/findings.php`), so a diff shows whic
 | `expected/spaghetti.txt` | 261 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
 | `expected/latte.txt` | 150 | everything in Latte templates |
 | `expected/nette.txt` | 181 | the other `orisai.nette.*` findings (forms, components) |
-| `expected/phpstan.txt` | 205 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
+| `expected/phpstan.txt` | 85 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
 
 The findings PHPStan would repeat in every generated template are ignored in `phpstan/app.neon` except in one template
 each: the never read `$latteLabel` of `{label}` (kept in `form0Control.latte`) and the internal

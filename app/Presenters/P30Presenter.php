@@ -53,7 +53,7 @@ final class P30Presenter extends BasePresenter
 
 	public function renderEdit(int $id): void
 	{
-		$this->template->entity = $this->repository->find($id);
+		$this->template->entity = $this->repository->find($this->id ?? $id);
 	}
 
 	public function renderDetail(int $id): void
