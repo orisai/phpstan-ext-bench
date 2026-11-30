@@ -461,7 +461,14 @@ for ($i = 0; $i < $F; $i++) {
 	$repo = $i % max(1, $M);
 	switch ($b) {
 		case 0:
-			$methods = "\tprotected function configure(AppForm \$form): void\n\t{\n$ownCode\n\t\t" . helperCall($h1, '$form', $helpersStatic, "g{$i}a") . "\n\t\t" . helperCall($h2, '$form', $helpersStatic, "g{$i}b") . "\n$cond\n\t}\n\n\t/**\n\t * @param array<string, mixed> \$values\n\t */\n\tpublic function formSucceeded(AppForm \$form, array \$values): void\n\t{\n$handler\n\t}";
+			// Two handlers hand the form on to a helper method reading a field: an existing one, and one no builder adds.
+			$store = '';
+			if ($i === 0 || $i === 5) {
+				$handler = "\t\t\$this->store(\$form);\n\t\t\$this->redirect('this');";
+				$store = "\n\n\tprivate function store(AppForm \$form): void\n\t{\n\t\t\$this->repository->save(\$form['f{$i}x" . ($i === 0 ? 0 : 9) . "']->getValue());\n\t}";
+			}
+
+			$methods = "\tprotected function configure(AppForm \$form): void\n\t{\n$ownCode\n\t\t" . helperCall($h1, '$form', $helpersStatic, "g{$i}a") . "\n\t\t" . helperCall($h2, '$form', $helpersStatic, "g{$i}b") . "\n$cond\n\t}\n\n\t/**\n\t * @param array<string, mixed> \$values\n\t */\n\tpublic function formSucceeded(AppForm \$form, array \$values): void\n\t{\n$handler\n\t}$store";
 			break;
 		case 1:
 			$methods = "\tprotected function buildMain(AppForm \$form): void\n\t{\n$ownCode\n\t\t" . helperCall($h1, '$form', $helpersStatic, "g{$i}a") . "\n$cond\n\t}\n\n\tprotected function buildDetails(AppForm \$form): void\n\t{\n\t\tparent::buildDetails(\$form);\n\t\t" . helperCall($h2, '$form', $helpersStatic, "g{$i}b") . "\n\t}\n\n\t/**\n\t * @param array<string, mixed> \$values\n\t */\n\tprotected function saved(array \$values): void\n\t{\n\t\t\$this->repository->save((string) (\$values['f{$i}x0'] ?? ''));\n\t\t\$this->redirect('this');\n\t}";
@@ -482,9 +489,14 @@ for ($i = 0; $i < $F; $i++) {
 	w("$a/Control/Forms/Form{$i}Control.php", $code);
 	w("$a/Control/Forms/Form{$i}ControlFactory.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control\\Forms;\n\ninterface Form{$i}ControlFactory\n{\n\n\tpublic function create(): Form{$i}Control;\n\n}\n");
 	$inputs = $b === 4 ? '' : implode("\n\t", array_map(fn ($n) => "<div>{label $n /}{input $n}</div>", $names));
+	// The first three replicator templates render row fields: correctly, with a missing row field and a labelless
+	// button, and with a dynamic full name next to a typo of the replicator's own child.
+	$rowMacros = [4 => '{label f4x0 /}{input f4x0}', 9 => '{input f9x0}{input f9x9}{label remove /}'][$i] ?? '';
+	$rowsAfter = $i === 14 ? "{input rows-{\$id}-f14x0}" : '';
+	$rowsOwn = $i === 14 ? "\n\t{input rows-ad}" : '';
 	$tpl = $b === 2
 		? "{form form}\n\t{input id}\n\t{formContainer section}\n\t\t" . str_replace(["{label ", "{input "], ["{label ", "{input "], $inputs) . "\n\t{/formContainer}\n\t{input save}\n{/form}\n"
-		: "{form form, class: 'ajax'}\n\t<ul n:if=\"\$form->hasErrors()\"><li n:foreach=\"\$form->errors as \$error\">{\$error}</li></ul>\n\t$inputs\n\t" . ($b === 4 ? "{input title$i}\n\t{foreach \$form['rows']->getContainers() as \$id => \$row}{formContainer rows-{\$id}}{input remove}{/formContainer}{/foreach}\n\t{input rows-add}\n\t" : '') . "{input " . ($b === 3 ? 'send' : 'save') . "}\n{/form}\n";
+		: "{form form, class: 'ajax'}\n\t<ul n:if=\"\$form->hasErrors()\"><li n:foreach=\"\$form->errors as \$error\">{\$error}</li></ul>\n\t$inputs\n\t" . ($b === 4 ? "{input title$i}\n\t{foreach \$form['rows']->getContainers() as \$id => \$row}{formContainer rows-{\$id}}{$rowMacros}{input remove}{/formContainer}{$rowsAfter}{/foreach}\n\t{input rows-add}$rowsOwn\n\t" : '') . "{input " . ($b === 3 ? 'send' : 'save') . "}\n{/form}\n";
 	w("$a/Control/Forms/templates/form{$i}Control.latte", $tpl);
 	$formFieldsOf[$i] = $names;
 }
@@ -906,6 +918,17 @@ for ($i = 0; $i < $DG; $i++) {
 w("$a/Control/MenuControl.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control;\n\nfinal class MenuControl extends BaseControl\n{\n\n\t/** @var array<string, string> */\n\tpublic array \$items = [];\n\n\tpublic function render(): void\n\t{\n\t\t\$this->template->items = \$this->items;\n\t\tparent::render();\n\t}\n\n}\n");
 w("$a/Control/templates/menuControl.latte", "<ul>{foreach \$items as \$link => \$label}<li><a n:href=\"\$link\">{\$label}</a></li>{/foreach}</ul>\n");
 
+// ---------------------------------------------------------------- typed template classes (P0 and P1 create the controls)
+// Typed0 assigns every property on its render path; Typed1 assigns $heading on some paths, $count in one render only
+// and $footer nowhere.
+$tplUse = "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control;\n\nuse Nette\\Bridges\\ApplicationLatte\\Template;\n\n";
+w("$a/Control/Typed0Template.php", $tplUse . "final class Typed0Template extends Template\n{\n\n\tpublic string \$heading;\n\n\t/** @var array<string, string> */\n\tpublic array \$items;\n\n\tpublic ?string \$note = null;\n\n}\n");
+w("$a/Control/Typed0Control.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control;\n\n/**\n * @property-read Typed0Template \$template\n */\nfinal class Typed0Control extends BaseControl\n{\n\n\tpublic function render(): void\n\t{\n\t\t\$this->template->heading = 'Typed';\n\t\t\$this->template->items = ['a' => 'A', 'b' => 'B'];\n\t\tparent::render();\n\t}\n\n}\n");
+w("$a/Control/templates/typed0Control.latte", "<h2>{\$heading}</h2>\n<ul>{foreach \$items as \$key => \$label}<li data-key=\"{\$key}\">{\$label}</li>{/foreach}</ul>\n<p n:if=\"\$note !== null\">{\$note}</p>\n");
+w("$a/Control/Typed1Template.php", $tplUse . "final class Typed1Template extends Template\n{\n\n\tpublic string \$heading;\n\n\tpublic int \$count;\n\n\tpublic string \$footer;\n\n}\n");
+w("$a/Control/Typed1Control.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control;\n\n/**\n * @property-read Typed1Template \$template\n */\nfinal class Typed1Control extends BaseControl\n{\n\n\tpublic bool \$wide = false;\n\n\tpublic function render(): void\n\t{\n\t\tif (\$this->wide) {\n\t\t\t\$this->template->heading = 'Wide';\n\t\t}\n\n\t\tparent::render();\n\t}\n\n\tpublic function renderCompact(): void\n\t{\n\t\t\$this->template->heading = 'Compact';\n\t\t\$this->template->count = 1;\n\t\tparent::render();\n\t}\n\n}\n");
+w("$a/Control/templates/typed1Control.latte", "<h2>{\$heading}</h2>\n<p>{\$count}</p>\n<footer>{\$footer}</footer>\n");
+
 // ---------------------------------------------------------------- models
 $types = ['string', 'int', 'bool', '?string', 'float'];
 $repoCount = max(1, intdiv($M, 2));
@@ -1008,13 +1031,19 @@ for ($i = 0; $i < $P; $i++) {
 	}
 
 	$code .= "\tprotected function createComponentGrid(): Grid{$g}Control\n\t{\n\t\t\$grid = \$this->gridFactory->create();\n\t\t\$grid->onReload[] = function (): void {\n\t\t\t\$this->redrawControl('grid');\n\t\t};\n\n\t\treturn \$grid;\n\t}\n\n";
+	$typed = '';
+	if ($i < 2) {
+		$code .= "\tprotected function createComponentTyped(): \\Gen\\Control\\Typed{$i}Control\n\t{\n\t\t\$control = new \\Gen\\Control\\Typed{$i}Control();\n" . ($i === 1 ? "\t\t\$control->wide = \$this->getAction() === 'default';\n" : '') . "\n\t\treturn \$control;\n\t}\n\n";
+		$typed = "\t{control typed}\n" . ($i === 1 ? "\t{control typed:compact}\n" : '');
+	}
+
 	$code .= "\tprotected function createComponentEdit(): Form{$f1}Control\n\t{\n\t\treturn \$this->editFactory->create();\n\t}\n\n";
 	$code .= "\tprotected function createComponentCreate(): Form{$f2}Control\n\t{\n\t\t\$control = \$this->createFactory->create();\n\t\t\$control->extended = true;\n\n\t\treturn \$control;\n\t}\n\n";
 	$code .= "\tprotected function createComponentSearchForm(): AppForm\n\t{\n\t\t\$form = new AppForm();\n\t\t\$form->addText('q', 'Search')->setDefaultValue(\$this->getParameter('q'));\n\t\tif (\$this->getAction() === 'default') {\n\t\t\t\$form->addSelect('order', 'Order', ['asc' => 'Asc', 'desc' => 'Desc']);\n\t\t}\n\n\t\t" . helperCall($hl % 4 === 2 ? ($hl + 1) % $H : $hl, '$form', $helpersStatic, "s{$i}") . "\n\t\t\$form->addSubmit('search', 'Search');\n\t\t\$form->onSuccess[] = [\$this, 'searchSucceeded'];\n\n\t\treturn \$form;\n\t}\n\n";
 	$code .= "\t/**\n\t * @param array<string, mixed> \$values\n\t */\n\tpublic function searchSucceeded(AppForm \$form, array \$values): void\n\t{\n\t\t\$q = (string) \$values['q'];\n\t\tif (isset(\$form['order'])) {\n\t\t\t\$q .= ':' . \$form['order']->getValue();\n\t\t}\n\n\t\t\$this->redirect('default', ['q' => \$q]);\n\t}\n\n}\n";
 	w("$a/Presenters/P{$i}Presenter.php", $code);
 	$tdir = "$a/Presenters/templates/P$i";
-	w("$tdir/default.latte", "{block title}List $i{/block}\n{block content}\n\t{form searchForm}\n\t\t{input q}\n\t\t{ifset \$form['order']}{input order}{/ifset}\n\t\t{input search}\n\t{/form}\n\t<ul n:snippet=\"items\">\n\t\t<li n:foreach=\"\$items as \$item\">{\$item->getName()} <a n:href=\"edit, id: \$iterator->counter\">edit</a> <a n:href=\"delete!, id: \$iterator->counter\">x</a></li>\n\t</ul>\n\t{snippet grid}{control grid}{/snippet}\n\t{control create}\n{/block}\n");
+	w("$tdir/default.latte", "{block title}List $i{/block}\n{block content}\n\t{form searchForm}\n\t\t{input q}\n\t\t{ifset \$form['order']}{input order}{/ifset}\n\t\t{input search}\n\t{/form}\n\t<ul n:snippet=\"items\">\n\t\t<li n:foreach=\"\$items as \$item\">{\$item->getName()} <a n:href=\"edit, id: \$iterator->counter\">edit</a> <a n:href=\"delete!, id: \$iterator->counter\">x</a></li>\n\t</ul>\n\t{snippet grid}{control grid}{/snippet}\n\t{control create}\n$typed{/block}\n");
 	w("$tdir/edit.latte", "{block content}\n\t<h1>Edit {\$entity?->getName()}</h1>\n\t{control edit}\n{/block}\n");
 	w("$tdir/detail.latte", "{block content}\n\t<div n:snippet=\"detail\">\n\t\t<h1>{\$entity->getName()}</h1>\n\t\t<p>{\$entity->getCode()}</p>\n\t\t<ul><li n:foreach=\"\$related as \$r\">{\$r->getName()}</li></ul>\n\t</div>\n{/block}\n");
 }
@@ -1109,6 +1138,24 @@ w("$s/includes/cycle/submenu.php", $php . "echo '<ul>';\ninclude __DIR__ . '/men
 w("$s/includes/once/page.php", $php . "require_once __DIR__ . '/functions.php';\necho once_format('page');\n");
 w("$s/includes/once/functions.php", $php . "require_once __DIR__ . '/helpers.php';\n\nfunction once_format(string \$s): string\n{\n\treturn once_escape(\$s);\n}\n");
 w("$s/includes/once/helpers.php", $php . "require_once __DIR__ . '/functions.php';\n\nfunction once_escape(string \$s): string\n{\n\treturn htmlspecialchars(\$s);\n}\n");
+// An optional input: omitted, passed, passed with a wrong type.
+w("$s/layout/nav.php", $php . "/**\n * @var-optional bool \$wide\n */\n\n\$wide = \$wide ?? false;\necho \$wide ? '<nav class=\"wide\">' : '<nav>';\n");
+w("$s/includes/navs.php", $php . "include __DIR__ . '/../layout/nav.php';\n\$wide = true;\ninclude __DIR__ . '/../layout/nav.php';\n\$wide = 'yes';\ninclude __DIR__ . '/../layout/nav.php';\n");
+// Declared outputs: kept, and broken (a wrong type, a possibly undefined one, an undeclared one the includer reads).
+foreach ([0, 1] as $k) {
+	$body = $k === 0
+		? "\$heading = 'Item ' . \$id;\n\$total = \$id * 2;\n"
+		: "\$heading = \$id > 0 ? 'Item ' . \$id : null;\nif (\$id > 10) {\n\t\$total = \$id;\n}\n\n\$page = 1;\n";
+	w("$s/layout/load$k.php", $php . "/**\n * @var int \$id\n * @var-out string \$heading\n * @var-out int \$total\n */\n\n$body");
+	w("$s/includes/loads$k.php", $php . "\$id = (int) (\$_GET['id'] ?? 0);\ninclude __DIR__ . '/../layout/load$k.php';\necho htmlspecialchars(\$heading) . \$total" . ($k === 1 ? ' . $page' : '') . ";\n");
+}
+
+// An unguarded read without a header: a requirement of the include sites.
+w("$s/layout/row.php", $php . "echo '<tr><td>' . htmlspecialchars(\$item) . '</td></tr>';\n");
+w("$s/includes/rows.php", $php . "if (isset(\$_GET['item'])) {\n\t\$item = (string) \$_GET['item'];\n}\n\ninclude __DIR__ . '/../layout/row.php';\n\$item = 'last';\ninclude __DIR__ . '/../layout/row.php';\n");
+w("$s/includes/rowless.php", $php . "include __DIR__ . '/../layout/row.php';\n");
+// After an include the extension cannot follow, a missing header variable is only possibly undefined.
+w("$s/includes/lost.php", $php . "require_once __DIR__ . '/../bootstrap.php';\n\ninclude __DIR__ . '/pages/' . basename((string) (\$_GET['page'] ?? 'home')) . '.php';\ninclude __DIR__ . '/../layout/header.php';\n");
 
 // ---------------------------------------------------------------- forms across includes (both extensions)
 // The scenarios orisai/phpstan-spaghetti pins with orisai/phpstan-nette: a form built in one file and read, extended or
@@ -1134,6 +1181,8 @@ w("$f/shared/second.php", $build . "\$form = new Form();\n\$form->addInteger('ag
 w("$f/shared/fields.php", $dumpOnly . "dumpType(\$form);\ndumpType(\$form['email']);\ndumpType(\$form['age']);\n");
 w("$f/unrelated/main.php", $dump . "\$form = new Form();\n\$form->addText('email');\ninclude __DIR__ . '/header.php';\ndumpType(\$form['email']);\ndumpType(\$form->getValues());\ndumpType(\$form['nope']);\n");
 w("$f/unrelated/header.php", $php . "\$heading = 'Header';\necho \$heading;\n");
+// Locals holding a control, a container and a replicator of the script's form carry their shapes.
+w("$f/locals/main.php", $php . "use Gen\\Forms\\AppContainer;\nuse Gen\\Forms\\AppForm;\nuse function PHPStan\\dumpType;\n\n\$form = new AppForm();\n\$name = \$form->addText('name');\n\$address = \$form->addContainer('address');\n\$address->addText('street');\n\$rows = \$form->addDynamic('rows', function (AppContainer \$row): void {\n\t\$row->addText('item');\n\t\$row->addSubmit('remove')->addRemoveOnClick();\n}, 1);\n\$rows->addSubmit('add')->addCreateOnClick();\ndumpType(\$name);\ndumpType(\$address['street']);\ndumpType(\$address->getComponents());\ndumpType(\$rows['add']);\nforeach (\$rows->getContainers() as \$row) {\n\tdumpType(\$row['item']);\n}\n\ndumpType(\$rows->getComponents());\ndumpType(\$address['stret']);\n");
 
 // ---------------------------------------------------------------- DI container loader
 $neon = "services:\n\thttp.request: Nette\\Http\\Request(Nette\\Http\\UrlScript('http://localhost/'))\n\thttp.response: Nette\\Http\\Response\n\t- Gen\\Forms\\FormFactory\n\tpresenterFactory:\n\t\tfactory: Nette\\Application\\PresenterFactory\n\t\tsetup:\n\t\t\t- setMapping(['*': 'Gen\\Presenters\\*Presenter'])\n";

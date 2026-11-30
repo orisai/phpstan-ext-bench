@@ -87,6 +87,14 @@ final class P1Presenter extends BasePresenter
 		return $grid;
 	}
 
+	protected function createComponentTyped(): \Gen\Control\Typed1Control
+	{
+		$control = new \Gen\Control\Typed1Control();
+		$control->wide = $this->getAction() === 'default';
+
+		return $control;
+	}
+
 	protected function createComponentEdit(): Form3Control
 	{
 		return $this->editFactory->create();

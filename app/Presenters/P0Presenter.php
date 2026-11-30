@@ -93,6 +93,13 @@ final class P0Presenter extends BasePresenter
 		return $grid;
 	}
 
+	protected function createComponentTyped(): \Gen\Control\Typed0Control
+	{
+		$control = new \Gen\Control\Typed0Control();
+
+		return $control;
+	}
+
 	protected function createComponentEdit(): Form0Control
 	{
 		return $this->editFactory->create();

@@ -3,6 +3,8 @@
 parameters:
 	phpVersion: 80400
 	level: 8
+	# The typed template classes' properties are judged by the render paths (orisai.nette.latte.templateProperty*).
+	checkUninitializedProperties: true
 	netteComponentModelDynamicReturnType: false
 	netteFormContainerValuesDynamicReturnType: false
 	orisai:

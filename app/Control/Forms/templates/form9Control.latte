@@ -2,7 +2,7 @@
 	<ul n:if="$form->hasErrors()"><li n:foreach="$form->errors as $error">{$error}</li></ul>
 	
 	{input title9}
-	{foreach $form['rows']->getContainers() as $id => $row}{formContainer rows-{$id}}{input remove}{/formContainer}{/foreach}
+	{foreach $form['rows']->getContainers() as $id => $row}{formContainer rows-{$id}}{input f9x0}{input f9x9}{label remove /}{input remove}{/formContainer}{/foreach}
 	{input rows-add}
 	{input save}
 {/form}

@@ -1,4 +1,3 @@
-app/Control/Forms/Form0Control.php:41:Strict comparison using !== between string and null will always evaluate to true. [notIdentical.alwaysTrue]
 app/Control/Forms/Form100Control.php:45:Strict comparison using !== between string and null will always evaluate to true. [notIdentical.alwaysTrue]
 app/Control/Forms/Form104Control.php:42:Casting to string something that's already string. [cast.useless]
 app/Control/Forms/Form108Control.php:46:Strict comparison using !== between bool|float|int|string|Stringable and null will always evaluate to true. [notIdentical.alwaysTrue]
@@ -58,6 +57,7 @@ app/Control/Forms/Form53Control.php:51:Strict comparison using !== between bool|
 app/Control/Forms/Form54Control.php:40:Casting to string something that's already string. [cast.useless]
 app/Control/Forms/Form55Control.php:42:Strict comparison using !== between string and null will always evaluate to true. [notIdentical.alwaysTrue]
 app/Control/Forms/Form59Control.php:45:Casting to string something that's already string. [cast.useless]
+app/Control/Forms/Form5Control.php:51:Call to an undefined method Nette\ComponentModel\IComponent::getValue(). [method.notFound]
 app/Control/Forms/Form63Control.php:49:Strict comparison using !== between bool|float|int|string|Stringable and null will always evaluate to true. [notIdentical.alwaysTrue]
 app/Control/Forms/Form64Control.php:44:Casting to string something that's already string. [cast.useless]
 app/Control/Forms/Form69Control.php:43:Casting to string something that's already string. [cast.useless]

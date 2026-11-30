@@ -25,13 +25,14 @@ shaped like the libraries' reference consumer (its proportions, not its code).
 
 ## The application
 
-Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, models): 3,002 PHP files in `app/`,
-`lib/` and `scripts/` and 642 Latte templates.
+Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, models): 3,017 PHP files in `app/`,
+`lib/` and `scripts/` and 644 Latte templates.
 
 | part | files | what it is | what it makes the libraries do |
 |---|---:|---|---|
 | presenters | 121 PHP, 361 templates | 120 presenters over a `BasePresenter`, each with five factories (a grid from a generated factory with an `onReload` closure, two form controls from generated factories, a search form built locally through a helper, a menu), two or three signal handlers, actions and renders with typed template values, a layout and three templates with `{form}`, `{input}`, `{control}` and snippets | the component tree trace (one per child path), the Latte render-path trace over the whole lifecycle, template variables, the latte-component bridge |
-| form controls | 405 PHP, 200 templates | 200 controls over 5 abstract base builders, one pattern per base: a hook with a method handler; two hooks with a closure handler; a container with `onValidate`; `setDefaults` with an `onError` closure; a replicator with a row closure and `onClick` | the forms trace and the old forms engine: shapes through template methods, hooks, containers, replicators, handlers and their value types; `{form}`/`{input}` pairing in templates |
+| form controls | 405 PHP, 200 templates | 200 controls over 5 abstract base builders, one pattern per base: a hook with a method handler; two hooks with a closure handler; a container with `onValidate`; `setDefaults` with an `onError` closure; a replicator with a row closure and `onClick`; the handlers of `Form0Control` and `Form5Control` hand the form to a helper method reading a field (the second one a field no builder adds); `form{4,9,14}Control.latte` render row fields inside `{formContainer rows-{$id}}` (correctly; a missing row field and a labelless button; a dynamic full name and a typo of the replicator's own child) | the forms trace and the old forms engine: shapes through template methods, hooks, containers, replicators, handlers and their value types; `{form}`/`{input}` pairing in templates, also inside replicator rows |
+| typed template classes | 4 PHP, 2 templates | `Typed0Control` and `Typed1Control` (created by `P0Presenter` and `P1Presenter`) with their own `Template` subclasses: `Typed0` assigns every property on its render path, `Typed1` one only conditionally, one in one of its renders, one nowhere | template variables from a typed template class, its properties judged by the render paths (`checkUninitializedProperties` is on) |
 | cooperation controls | 41 PHP, 20 templates | `BaseCooperationControl`, an abstract control whose form comes from a `FormFactory` service in a private property, built with containers and an abstract hook; 20 final `Coop*Control`s adding their fields in the hook, each rendered by its own template | a form of a factory service through a private property, hooks across an abstract base, the template pairing of a subclass |
 | form classes | 6 PHP | `AppForm`, `AppContainer`, `AppReplicator` (kdyby/forms-replicator) and `AppSubmitButton`, with a first-party trait overriding `addContainer`, `addEmail`, `addDynamic`, `addSubmit` and `setDisabled` (the consumer's `ContainerSharedMethods` pattern), `FormFactory` | first-party add-methods with `@form-adds`, the replicator chain in vendor code, `defaultContainerClass` |
 | helpers | 20 PHP | static and instance helpers adding fields, containers and replicators to a form they are given | interprocedural adds: every helper body is traced once per calling form |
@@ -39,8 +40,8 @@ Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, m
 | data grids | 30 PHP, 2 in `lib/` | `lib/datagrid`, a vendor-like data grid (scanned, not analysed) building its inner form in branches and loops, and 30 `DataGrid*Control`s registering twelve columns each with closures | the traces running vendor code: a form built outside the analysed paths |
 | legacy scripts | 120 PHP | file-level scripts, two thirds of them building a form; each takes its repository from the container of `scripts/bootstrap.php` (`require_once`) and includes `scripts/layout/header.php` (a header contract: `@var string $title`, `@var Container $container`) and `footer.php` | forms outside classes, the outside-adds index; for spaghetti: 120 sites of one header, a bootstrap followed through `require_once`, variables forwarded to the footer |
 | service scripts | 30 PHP, 60 in `app/Control/Scripts` | scripts reading a form an `Edit*Control` builds, the control from its generated factory, taken from the container of the bootstrap | a form of a factory service across the bootstrap include, the forms trace in scripts |
-| include scenarios | 26 PHP | `scripts/includes/` and `scripts/layout/`: a handful of scripts for every finding of the include rules (see below) | each spaghetti rule firing a few times |
-| forms across includes | 17 PHP | `scripts/forms/`: the scenarios orisai/phpstan-spaghetti pins with orisai/phpstan-nette (a form built in one file and read, extended, conditionally included, included once, inside a function, from a service, shared by two includers, next to an unrelated include), with `dumpType()` putting the answers into the findings | the two libraries together |
+| include scenarios | 36 PHP | `scripts/includes/` and `scripts/layout/`: a handful of scripts for every finding of the include rules (see below) | each spaghetti rule firing a few times |
+| forms across includes | 18 PHP | `scripts/forms/`: the scenarios orisai/phpstan-spaghetti pins with orisai/phpstan-nette (a form built in one file and read, extended, conditionally included, included once, inside a function, from a service, shared by two includers, next to an unrelated include), and `locals/main.php`, locals holding a control, a container and a replicator of the script's form, with `dumpType()` putting the answers into the findings | the two libraries together, the shapes of locals |
 | models | 2,000 PHP | 1,000 repositories and 1,000 entities with 25 methods each | plain PHPStan work: about 40 % of a first run |
 | DI container | `config/services.neon`, `container-loader.php` | a compiled nette/di container: presenter mapping, `inject: true` presenters, generated factories, Latte | the DI extension, injections, the template factory loader |
 
@@ -56,6 +57,10 @@ The include scenarios, a fixed number whatever the size (the legacy scripts carr
 | `orisai.spaghetti.includeNotDiscoverable` | `includes/router.php` includes from request data and `$_SERVER` |
 | `orisai.spaghetti.includedFileNotFound`, `includedFilePossiblyNotFound` | `includes/stale.php` |
 | `orisai.spaghetti.includeCycle` | `includes/cycle/` (plain includes); `includes/once/` is the same cycle through `require_once`, which is no cycle and reports nothing |
+| `includedVariableType` of an optional input | `includes/navs.php` includes `layout/nav.php` (`@var-optional bool $wide`, defaulted) without `$wide`, with a `bool` and with a string |
+| `headerOutputType`, `headerOutputPossiblyUndefined`, `undeclaredIncludeOutput` | `includes/loads{0,1}.php` include `layout/load{0,1}.php` (`@var-out string $heading`, `@var-out int $total`): `load0` keeps its outputs, `load1` writes a nullable heading, the total in a branch and an undeclared `$page` its includer reads |
+| `includedVariableUndefined`, `includedVariablePossiblyUndefined` of a requirement | `includes/rowless.php` and `includes/rows.php` include `layout/row.php` (no header, an unguarded read of `$item`) without `$item` and with it defined in a branch, then defined |
+| `includedVariablePossiblyUndefined` after an unresolved include | `includes/lost.php` includes `layout/header.php` without `$title` after an include it cannot follow |
 
 ### Generating
 
@@ -212,15 +217,15 @@ and file systems are then alike.
 
 `expected/` holds the findings of the application at orisai/phpstan-trace 3cf21efde68abc28ae40b726a98b1984422300b4
 (3cf21ef), orisai/phpstan-nette d4d9a3af1db0d7cccf219e47f3ddacd6f595d795 (d4d9a3a) and orisai/phpstan-spaghetti
-6b05e7593ada743a0dea43220f89a44563c7eeeb (6b05e75): 637 findings, one per line, sorted, paths relative to the
+6b05e7593ada743a0dea43220f89a44563c7eeeb (6b05e75): 661 findings, one per line, sorted, paths relative to the
 application, a message spanning lines joined with a literal `\n`, the identifier in brackets. They are split by part
 (`tools/findings.php`), so a diff shows which part a change touched:
 
 | file | findings | what |
 |---|---:|---|
-| `expected/spaghetti.txt` | 261 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
-| `expected/latte.txt` | 110 | everything in Latte templates |
-| `expected/nette.txt` | 181 | the other `orisai.nette.*` findings (forms, components) |
+| `expected/spaghetti.txt` | 277 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
+| `expected/latte.txt` | 114 | everything in Latte templates |
+| `expected/nette.txt` | 185 | the other `orisai.nette.*` findings (forms, components) |
 | `expected/phpstan.txt` | 85 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
 
 The findings PHPStan would repeat in every generated template are ignored in `phpstan/app.neon` except in one template

@@ -1,0 +1,3 @@
+<h2>{$heading}</h2>
+<ul>{foreach $items as $key => $label}<li data-key="{$key}">{$label}</li>{/foreach}</ul>
+<p n:if="$note !== null">{$note}</p>

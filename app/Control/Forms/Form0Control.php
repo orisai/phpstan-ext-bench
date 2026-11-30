@@ -37,13 +37,13 @@ final class Form0Control extends BaseForm0Control
 	 */
 	public function formSucceeded(AppForm $form, array $values): void
 	{
-		$name = $values['f0x0'] ?? null;
-		if ($form['f0x0']->getValue() !== null && $name !== null) {
-			$this->repository->save((string) $name);
-		}
-
-		$this->flashMessage('Saved');
+		$this->store($form);
 		$this->redirect('this');
+	}
+
+	private function store(AppForm $form): void
+	{
+		$this->repository->save($form['f0x0']->getValue());
 	}
 
 }
