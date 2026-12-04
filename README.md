@@ -25,7 +25,7 @@ shaped like the libraries' reference consumer (its proportions, not its code).
 
 ## The application
 
-Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, models): 3,017 PHP files in `app/`,
+Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, models): 3,022 PHP files in `app/`,
 `lib/` and `scripts/` and 644 Latte templates.
 
 | part | files | what it is | what it makes the libraries do |
@@ -40,8 +40,8 @@ Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, m
 | data grids | 30 PHP, 2 in `lib/` | `lib/datagrid`, a vendor-like data grid (scanned, not analysed) building its inner form in branches and loops, and 30 `DataGrid*Control`s registering twelve columns each with closures | the traces running vendor code: a form built outside the analysed paths |
 | legacy scripts | 120 PHP | file-level scripts, two thirds of them building a form; each takes its repository from the container of `scripts/bootstrap.php` (`require_once`) and includes `scripts/layout/header.php` (a header contract: `@var string $title`, `@var Container $container`) and `footer.php` | forms outside classes, the outside-adds index; for spaghetti: 120 sites of one header, a bootstrap followed through `require_once`, variables forwarded to the footer |
 | service scripts | 30 PHP, 60 in `app/Control/Scripts` | scripts reading a form an `Edit*Control` builds, the control from its generated factory, taken from the container of the bootstrap | a form of a factory service across the bootstrap include, the forms trace in scripts |
-| include scenarios | 36 PHP | `scripts/includes/` and `scripts/layout/`: a handful of scripts for every finding of the include rules (see below) | each spaghetti rule firing a few times |
-| forms across includes | 18 PHP | `scripts/forms/`: the scenarios orisai/phpstan-spaghetti pins with orisai/phpstan-nette (a form built in one file and read, extended, conditionally included, included once, inside a function, from a service, shared by two includers, next to an unrelated include), and `locals/main.php`, locals holding a control, a container and a replicator of the script's form, with `dumpType()` putting the answers into the findings | the two libraries together, the shapes of locals |
+| include scenarios | 40 PHP | `scripts/includes/` and `scripts/layout/`: a handful of scripts for every finding of the include rules (see below) | each spaghetti rule firing a few times |
+| forms across includes | 19 PHP | `scripts/forms/`: the scenarios orisai/phpstan-spaghetti pins with orisai/phpstan-nette (a form built in one file and read, extended, conditionally included, included once, inside a function, from a service, shared by two includers, next to an unrelated include), `locals/main.php`, locals holding a control, a container and a replicator of the script's form, with `dumpType()` putting the answers into the findings, and `clone/main.php`, clones of a form, a container, a replicator, a control with a form factory and an `IComponent`, one inside a method's `try` catching the exception | the two libraries together, the shapes of locals, `cloneNotSupported` and `possiblyCloneNotSupported` |
 | models | 2,000 PHP | 1,000 repositories and 1,000 entities with 25 methods each | plain PHPStan work: about 40 % of a first run |
 | DI container | `config/services.neon`, `container-loader.php` | a compiled nette/di container: presenter mapping, `inject: true` presenters, generated factories, Latte | the DI extension, injections, the template factory loader |
 
@@ -61,6 +61,7 @@ The include scenarios, a fixed number whatever the size (the legacy scripts carr
 | `headerOutputType`, `headerOutputPossiblyUndefined`, `undeclaredIncludeOutput` | `includes/loads{0,1}.php` include `layout/load{0,1}.php` (`@var-out string $heading`, `@var-out int $total`): `load0` keeps its outputs, `load1` writes a nullable heading, the total in a branch and an undeclared `$page` its includer reads |
 | `includedVariableUndefined`, `includedVariablePossiblyUndefined` of a requirement | `includes/rowless.php` and `includes/rows.php` include `layout/row.php` (no header, an unguarded read of `$item`) without `$item` and with it defined in a branch, then defined |
 | `includedVariablePossiblyUndefined` after an unresolved include | `includes/lost.php` includes `layout/header.php` without `$title` after an include it cannot follow |
+| `orisai.spaghetti.variableDefinedByInclude` | `includes/first/page.php` includes, after the bootstrap, `define.php` (`$tmp`, `$count`), `clean.php` (`unset($tmp)`, no read) and `count.php` (`$count = $count + 1`, a read first in PHP's order of evaluation) |
 
 ### Generating
 
@@ -218,13 +219,13 @@ and file systems are then alike.
 
 `expected/` holds the findings of the application at orisai/phpstan-trace d6152ea7912c67c52b9cd88cc93bc5365cf43082
 (d6152ea), orisai/phpstan-nette e302af9927f2f1f18c25d176c940c2a4de38ce83 (e302af9) and orisai/phpstan-spaghetti
-a7a2b413859baa5fd692635943d51b13c1fb0e8c (a7a2b41) on phpstan/phpstan 2.4.0: 659 findings, one per line, sorted, paths relative to the
-application, a message spanning lines joined with a literal `\n`, the identifier in brackets. They are split by part
-(`tools/findings.php`), so a diff shows which part a change touched:
+a7a2b413859baa5fd692635943d51b13c1fb0e8c (a7a2b41) on phpstan/phpstan 2.4.0: 666 findings, one per line, sorted, paths
+relative to the application, a message spanning lines joined with a literal `\n`, the identifier in brackets. They are
+split by part (`tools/findings.php`), so a diff shows which part a change touched:
 
 | file | findings | what |
 |---|---:|---|
-| `expected/spaghetti.txt` | 277 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
+| `expected/spaghetti.txt` | 284 | everything in `scripts/` and every `orisai.spaghetti.*` finding: the include rules, the forms across includes (`dumpType()`), the forms in legacy and service scripts |
 | `expected/latte.txt` | 113 | everything in Latte templates |
 | `expected/nette.txt` | 185 | the other `orisai.nette.*` findings (forms, components) |
 | `expected/phpstan.txt` | 84 | the rest: PHPStan's own and its other extensions' findings in `app/`, which the libraries' type answers feed |
@@ -249,7 +250,8 @@ on the shared application. The library's maintainer then:
 - **if the change is intended**: in this repository, `composer update orisai/phpstan-trace orisai/phpstan-nette
   orisai/phpstan-spaghetti -W --minimal-changes`, `make findings`, review `git diff expected/` (it must be the same as
   the workflow's diff), and commit `composer.lock` and `expected/` together, naming the library commits in the message
-  ("Findings of orisai/phpstan-nette abc1234: …"), then update the commits named in [Findings snapshot](#findings-snapshot);
+  ("Findings of orisai/phpstan-nette abc1234: …"), then update the commits named in
+  [Findings snapshot](#findings-snapshot);
 - **if it is not**: fix the library. The diff names the files and lines of this application to reproduce it with
   (`make check-findings LIB=<checkout>`).
 

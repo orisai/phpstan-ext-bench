@@ -1156,6 +1156,12 @@ w("$s/includes/rows.php", $php . "if (isset(\$_GET['item'])) {\n\t\$item = (stri
 w("$s/includes/rowless.php", $php . "include __DIR__ . '/../layout/row.php';\n");
 // After an include the extension cannot follow, a missing header variable is only possibly undefined.
 w("$s/includes/lost.php", $php . "require_once __DIR__ . '/../bootstrap.php';\n\ninclude __DIR__ . '/pages/' . basename((string) (\$_GET['page'] ?? 'home')) . '.php';\ninclude __DIR__ . '/../layout/header.php';\n");
+// A variable only an include after the first defines, read by a later include whose first mention of it in PHP's order of
+// evaluation reads it ($count = $count + 1); an unset() as the first mention reads nothing ($tmp).
+w("$s/includes/first/page.php", $php . "require_once __DIR__ . '/../../bootstrap.php';\n\ninclude __DIR__ . '/define.php';\ninclude __DIR__ . '/clean.php';\ninclude __DIR__ . '/count.php';\n");
+w("$s/includes/first/define.php", $php . "\$tmp = 1;\n\$count = 0;\n");
+w("$s/includes/first/clean.php", $php . "unset(\$tmp);\n");
+w("$s/includes/first/count.php", $php . "\$count = \$count + 1;\necho \$count;\n");
 
 // ---------------------------------------------------------------- forms across includes (both extensions)
 // The scenarios orisai/phpstan-spaghetti pins with orisai/phpstan-nette: a form built in one file and read, extended or
@@ -1183,6 +1189,9 @@ w("$f/unrelated/main.php", $dump . "\$form = new Form();\n\$form->addText('email
 w("$f/unrelated/header.php", $php . "\$heading = 'Header';\necho \$heading;\n");
 // Locals holding a control, a container and a replicator of the script's form carry their shapes.
 w("$f/locals/main.php", $php . "use Gen\\Forms\\AppContainer;\nuse Gen\\Forms\\AppForm;\nuse function PHPStan\\dumpType;\n\n\$form = new AppForm();\n\$name = \$form->addText('name');\n\$address = \$form->addContainer('address');\n\$address->addText('street');\n\$rows = \$form->addDynamic('rows', function (AppContainer \$row): void {\n\t\$row->addText('item');\n\t\$row->addSubmit('remove')->addRemoveOnClick();\n}, 1);\n\$rows->addSubmit('add')->addCreateOnClick();\ndumpType(\$name);\ndumpType(\$address['street']);\ndumpType(\$address->getComponents());\ndumpType(\$rows['add']);\nforeach (\$rows->getContainers() as \$row) {\n\tdumpType(\$row['item']);\n}\n\ndumpType(\$rows->getComponents());\ndumpType(\$address['stret']);\n");
+// Clones nette/forms throws on: of a form, a container and a replicator; of a control whose factory attaches a form and of
+// a component that may be a container, possibly; inside a method's try catching the exception, nothing.
+w("$f/clone/main.php", $php . "use Gen\\Control\\Forms\\Form0Control;\nuse Gen\\Control\\Forms\\Form0ControlFactory;\nuse Gen\\Forms\\AppContainer;\nuse Gen\\Forms\\AppForm;\nuse Gen\\Forms\\AppReplicator;\nuse Nette\\ComponentModel\\IComponent;\nuse Nette\\NotImplementedException;\n\nfunction forms_clone_form(): AppForm\n{\n\t\$form = new AppForm();\n\t\$form->addText('name');\n\n\treturn clone \$form;\n}\n\nfunction forms_clone_container(AppForm \$form): AppContainer\n{\n\t\$address = \$form->addContainer('address');\n\n\treturn clone \$address;\n}\n\nfunction forms_clone_replicator(AppForm \$form): AppReplicator\n{\n\t\$rows = \$form->addDynamic('rows', function (AppContainer \$row): void {\n\t\t\$row->addText('item');\n\t});\n\n\treturn clone \$rows;\n}\n\nfunction forms_clone_control(Form0ControlFactory \$factory): Form0Control\n{\n\treturn clone \$factory->create();\n}\n\nfunction forms_clone_component(IComponent \$component): IComponent\n{\n\treturn clone \$component;\n}\n\nfinal class FormsCloneCaught\n{\n\n\tpublic static function copy(AppForm \$form): ?AppForm\n\t{\n\t\ttry {\n\t\t\treturn clone \$form;\n\t\t} catch (NotImplementedException \$e) {\n\t\t\treturn null;\n\t\t}\n\t}\n\n}\n");
 
 // ---------------------------------------------------------------- DI container loader
 $neon = "services:\n\thttp.request: Nette\\Http\\Request(Nette\\Http\\UrlScript('http://localhost/'))\n\thttp.response: Nette\\Http\\Response\n\t- Gen\\Forms\\FormFactory\n\tpresenterFactory:\n\t\tfactory: Nette\\Application\\PresenterFactory\n\t\tsetup:\n\t\t\t- setMapping(['*': 'Gen\\Presenters\\*Presenter'])\n";
