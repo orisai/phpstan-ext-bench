@@ -102,8 +102,9 @@ make install    # php8.4 composer install
 The three libraries come from Packagist as `1.x-dev` (their `v1.x` branches; Packagist names the version `v1.x-dev`),
 each required by this application: orisai/phpstan-nette, orisai/phpstan-spaghetti (which requires orisai/phpstan-nette
 for its own tests only) and orisai/phpstan-trace, the tracing core both require. `composer.lock` pins the commits the
-snapshot was taken at; `composer update orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti` moves
-them to the newest pushed commits.
+snapshot was taken at; `composer update orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti -W
+--minimal-changes` moves them to the newest pushed commits (`-W` lets them raise their floor of phpstan/phpstan,
+`--minimal-changes` moves it, or another locked dependency, only as far as they need).
 
 The application does not use phpstan/extension-installer, so `phpstan.neon` includes the libraries' configurations
 itself, `vendor/orisai/phpstan-trace/extension.neon` first: the configurations of orisai/phpstan-nette and
@@ -111,7 +112,7 @@ orisai/phpstan-spaghetti leave the core's out, as PHPStan rejects a file include
 
 The libraries' primary development dependency set is installed: nette/application and nette/forms 3.3.1, nette/di
 3.2.8, nette/component-model 4.0.2, nette/utils 4.1.6, nette/neon 3.4.10, latte/latte 3.1.10, kdyby/forms-replicator
-3.0.1, phpstan/phpstan 2.3.7, with phpstan/phpstan-nette 2.0.15 (patched like in orisai/phpstan-nette, so its
+3.0.1, phpstan/phpstan 2.4.0, with phpstan/phpstan-nette 2.0.15 (patched like in orisai/phpstan-nette, so its
 component-model and form-values return types can be switched off), phpstan-strict-rules and
 phpstan-deprecation-rules next to the libraries, as the reference consumer runs them. shipmonk/dead-code-detector is
 not installed: its findings on the generated models would bury the rest of the snapshot, so the libraries'
@@ -238,16 +239,17 @@ library change did not alter the answers on this application.
 ## When the findings change
 
 The [Library updated](.github/workflows/library-updated.yaml) workflow installs the newest `1.x-dev` of the three
-libraries, puts their commits (and, when dispatched, the library and commit that triggered it) in the job summary and
-runs `make check-findings`. It runs every day, by hand, and when a library's CI sends a `repository_dispatch` of type
-`library-updated`. When the findings differ it fails, prints the diff, puts it in the job summary and uploads it with
-the new findings and `composer.lock` as an artifact: a library change altered the answers on the shared application.
-The library's maintainer then:
+libraries with the command above (phpstan/phpstan moves only when a library raises its floor above the locked version),
+puts their commits and PHPStan's version (and, when dispatched, the library and commit that triggered it) in the job
+summary and runs `make check-findings`. It runs every day, by hand, and when a library's CI sends a
+`repository_dispatch` of type `library-updated`. When the findings differ it fails, prints the diff, puts it in the job
+summary and uploads it with the new findings and `composer.lock` as an artifact: a library change altered the answers
+on the shared application. The library's maintainer then:
 
 - **if the change is intended**: in this repository, `composer update orisai/phpstan-trace orisai/phpstan-nette
-  orisai/phpstan-spaghetti`, `make findings`, review `git diff expected/` (it must be the same as the workflow's
-  diff), and commit `composer.lock` and `expected/` together, naming the library commits in the message ("Findings of
-  orisai/phpstan-nette abc1234: …"), then update the commits named in [Findings snapshot](#findings-snapshot);
+  orisai/phpstan-spaghetti -W --minimal-changes`, `make findings`, review `git diff expected/` (it must be the same as
+  the workflow's diff), and commit `composer.lock` and `expected/` together, naming the library commits in the message
+  ("Findings of orisai/phpstan-nette abc1234: …"), then update the commits named in [Findings snapshot](#findings-snapshot);
 - **if it is not**: fix the library. The diff names the files and lines of this application to reproduce it with
   (`make check-findings LIB=<checkout>`).
 

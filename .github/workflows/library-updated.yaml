@@ -51,7 +51,9 @@ jobs:
           DISPATCH_SHA: "${{ github.event.client_payload.sha }}"
         run: |
           set -o pipefail
-          composer update orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti --no-interaction --no-progress --prefer-dist
+          # -W lets a library raise its floor of a locked dependency (phpstan/phpstan), --minimal-changes moves such a
+          # dependency only as far as the libraries need, so no unrelated upgrade changes the findings.
+          composer update orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti --with-all-dependencies --minimal-changes --no-interaction --no-progress --prefer-dist
           {
             echo "## Libraries"
             echo
@@ -61,7 +63,7 @@ jobs:
               echo "Triggered by: $GITHUB_EVENT_NAME"
             fi
             echo
-            for package in orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti; do
+            for package in orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti phpstan/phpstan; do
               composer show "$package" --format=json | jq -r '"    \(.name) \(.versions[0]) \(.source.reference)"'
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
