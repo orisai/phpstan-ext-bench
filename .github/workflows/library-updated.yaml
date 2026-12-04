@@ -64,7 +64,7 @@ jobs:
             fi
             echo
             for package in orisai/phpstan-trace orisai/phpstan-nette orisai/phpstan-spaghetti phpstan/phpstan; do
-              composer show "$package" --format=json | jq -r '"    \(.name) \(.versions[0]) \(.source.reference)"'
+              composer show "$package" --format=json | jq -r '"    \(.name) \(.versions[0]) \(.source.reference // .dist.reference)"'
             done
           } | tee -a "$GITHUB_STEP_SUMMARY"
 
