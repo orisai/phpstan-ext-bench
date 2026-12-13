@@ -36,7 +36,7 @@ php_settings() {
 		-d opcache.jit_buffer_size=0 -d opcache.validate_timestamps=0 -d opcache.file_update_protection=0
 		-d opcache.max_file_size=0 -d opcache.save_comments=1 -d opcache.optimization_level=0x7FFEBFFF
 		-d opcache.memory_consumption=256 -d opcache.interned_strings_buffer=64 -d opcache.max_accelerated_files=20000
-		-d pcov.enabled=0 -d "extension=$turbo" -d "phpstan_turbo.extension_path=$turbo")
+		-d pcov.enabled=0 -d "extension=$turbo" -d "phpstan.turboExtensionPath=$turbo")
 }
 
 # Sets TRACE_LIB, NETTE_LIB and SPAGHETTI_LIB (empty for the installed one), VARIANT_ID and VARIANT_NAME for a variant
