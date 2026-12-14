@@ -57,8 +57,8 @@ The include scenarios, a fixed number whatever the size (the legacy scripts carr
 | `orisai.spaghetti.includeNotDiscoverable` | `includes/router.php` includes from request data and `$_SERVER` |
 | `orisai.spaghetti.includedFileNotFound`, `includedFilePossiblyNotFound` | `includes/stale.php` |
 | `orisai.spaghetti.includeCycle` | `includes/cycle/` (plain includes); `includes/once/` is the same cycle through `require_once`, which is no cycle and reports nothing |
-| `includedVariableType` of an optional input | `includes/navs.php` includes `layout/nav.php` (`@var-optional bool $wide`, defaulted) without `$wide`, with a `bool` and with a string |
-| `headerOutputType`, `headerOutputPossiblyUndefined`, `undeclaredIncludeOutput` | `includes/loads{0,1}.php` include `layout/load{0,1}.php` (`@var-out string $heading`, `@var-out int $total`): `load0` keeps its outputs, `load1` writes a nullable heading, the total in a branch and an undeclared `$page` its includer reads |
+| `includedVariableType` of an optional input | `includes/navs.php` includes `layout/nav.php` (`@orisai-spaghetti-var-optional bool $wide`, defaulted) without `$wide`, with a `bool` and with a string |
+| `headerOutputType`, `headerOutputPossiblyUndefined`, `undeclaredIncludeOutput` | `includes/loads{0,1}.php` include `layout/load{0,1}.php` (`@orisai-spaghetti-var-out string $heading`, `@orisai-spaghetti-var-out int $total`): `load0` keeps its outputs, `load1` writes a nullable heading, the total in a branch and an undeclared `$page` its includer reads |
 | `includedVariableUndefined`, `includedVariablePossiblyUndefined` of a requirement | `includes/rowless.php` and `includes/rows.php` include `layout/row.php` (no header, an unguarded read of `$item`) without `$item` and with it defined in a branch, then defined |
 | `includedVariablePossiblyUndefined` after an unresolved include | `includes/lost.php` includes `layout/header.php` without `$title` after an include it cannot follow |
 | `orisai.spaghetti.variableDefinedByInclude` | `includes/first/page.php` includes, after the bootstrap, `define.php` (`$tmp`, `$count`), `clean.php` (`unset($tmp)`, no read) and `count.php` (`$count = $count + 1`, a read first in PHP's order of evaluation) |
@@ -217,9 +217,9 @@ and file systems are then alike.
 
 ## Findings snapshot
 
-`expected/` holds the findings of the application at orisai/phpstan-trace 2b71f1e4a519bb70af51acaac1393138b6ef854c
-(2b71f1e), orisai/phpstan-nette 9b55e530c5382a78384b87533365d4f76cea905b (9b55e53) and orisai/phpstan-spaghetti
-13ecb64110d4e9ec8f69fb55dd38fc7c156c17fb (13ecb64) on phpstan/phpstan 2.4.0: 666 findings, one per line, sorted, paths
+`expected/` holds the findings of the application at orisai/phpstan-trace d684cb2f598a8303e3738b6b40b625a5cfa50ebf
+(d684cb2), orisai/phpstan-nette c12ed08bfdd1926233066237e5b2992d5a5e2978 (c12ed08) and orisai/phpstan-spaghetti
+f39093669ad03911e04a5314bb6c44708f33963e (f390936) on phpstan/phpstan 2.4.0: 666 findings, one per line, sorted, paths
 relative to the application, a message spanning lines joined with a literal `\n`, the identifier in brackets. They are
 split by part (`tools/findings.php`), so a diff shows which part a change touched:
 

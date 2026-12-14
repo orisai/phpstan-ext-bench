@@ -2,8 +2,8 @@
 
 /**
  * @var int $id
- * @var-out string $heading
- * @var-out int $total
+ * @orisai-spaghetti-var-out string $heading
+ * @orisai-spaghetti-var-out int $total
  */
 
 $heading = 'Item ' . $id;

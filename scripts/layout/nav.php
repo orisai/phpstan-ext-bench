@@ -1,7 +1,7 @@
 <?php declare(strict_types = 1);
 
 /**
- * @var-optional bool $wide
+ * @orisai-spaghetti-var-optional bool $wide
  */
 
 $wide = $wide ?? false;

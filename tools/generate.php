@@ -1139,14 +1139,14 @@ w("$s/includes/once/page.php", $php . "require_once __DIR__ . '/functions.php';\
 w("$s/includes/once/functions.php", $php . "require_once __DIR__ . '/helpers.php';\n\nfunction once_format(string \$s): string\n{\n\treturn once_escape(\$s);\n}\n");
 w("$s/includes/once/helpers.php", $php . "require_once __DIR__ . '/functions.php';\n\nfunction once_escape(string \$s): string\n{\n\treturn htmlspecialchars(\$s);\n}\n");
 // An optional input: omitted, passed, passed with a wrong type.
-w("$s/layout/nav.php", $php . "/**\n * @var-optional bool \$wide\n */\n\n\$wide = \$wide ?? false;\necho \$wide ? '<nav class=\"wide\">' : '<nav>';\n");
+w("$s/layout/nav.php", $php . "/**\n * @orisai-spaghetti-var-optional bool \$wide\n */\n\n\$wide = \$wide ?? false;\necho \$wide ? '<nav class=\"wide\">' : '<nav>';\n");
 w("$s/includes/navs.php", $php . "include __DIR__ . '/../layout/nav.php';\n\$wide = true;\ninclude __DIR__ . '/../layout/nav.php';\n\$wide = 'yes';\ninclude __DIR__ . '/../layout/nav.php';\n");
 // Declared outputs: kept, and broken (a wrong type, a possibly undefined one, an undeclared one the includer reads).
 foreach ([0, 1] as $k) {
 	$body = $k === 0
 		? "\$heading = 'Item ' . \$id;\n\$total = \$id * 2;\n"
 		: "\$heading = \$id > 0 ? 'Item ' . \$id : null;\nif (\$id > 10) {\n\t\$total = \$id;\n}\n\n\$page = 1;\n";
-	w("$s/layout/load$k.php", $php . "/**\n * @var int \$id\n * @var-out string \$heading\n * @var-out int \$total\n */\n\n$body");
+	w("$s/layout/load$k.php", $php . "/**\n * @var int \$id\n * @orisai-spaghetti-var-out string \$heading\n * @orisai-spaghetti-var-out int \$total\n */\n\n$body");
 	w("$s/includes/loads$k.php", $php . "\$id = (int) (\$_GET['id'] ?? 0);\ninclude __DIR__ . '/../layout/load$k.php';\necho htmlspecialchars(\$heading) . \$total" . ($k === 1 ? ' . $page' : '') . ";\n");
 }
 
