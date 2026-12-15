@@ -34,7 +34,7 @@ Generated at `120 200 60 120 2000` (presenters, form controls, grids, scripts, m
 | form controls | 405 PHP, 200 templates | 200 controls over 5 abstract base builders, one pattern per base: a hook with a method handler; two hooks with a closure handler; a container with `onValidate`; `setDefaults` with an `onError` closure; a replicator with a row closure and `onClick`; the handlers of `Form0Control` and `Form5Control` hand the form to a helper method reading a field (the second one a field no builder adds); `form{4,9,14}Control.latte` render row fields inside `{formContainer rows-{$id}}` (correctly; a missing row field and a labelless button; a dynamic full name and a typo of the replicator's own child) | the forms trace and the old forms engine: shapes through template methods, hooks, containers, replicators, handlers and their value types; `{form}`/`{input}` pairing in templates, also inside replicator rows |
 | typed template classes | 4 PHP, 2 templates | `Typed0Control` and `Typed1Control` (created by `P0Presenter` and `P1Presenter`) with their own `Template` subclasses: `Typed0` assigns every property on its render path, `Typed1` one only conditionally, one in one of its renders, one nowhere | template variables from a typed template class, its properties judged by the render paths (`checkUninitializedProperties` is on) |
 | cooperation controls | 41 PHP, 20 templates | `BaseCooperationControl`, an abstract control whose form comes from a `FormFactory` service in a private property, built with containers and an abstract hook; 20 final `Coop*Control`s adding their fields in the hook, each rendered by its own template | a form of a factory service through a private property, hooks across an abstract base, the template pairing of a subclass |
-| form classes | 6 PHP | `AppForm`, `AppContainer`, `AppReplicator` (kdyby/forms-replicator) and `AppSubmitButton`, with a first-party trait overriding `addContainer`, `addEmail`, `addDynamic`, `addSubmit` and `setDisabled` (the consumer's `ContainerSharedMethods` pattern), `FormFactory` | first-party add-methods with `@form-adds`, the replicator chain in vendor code, `defaultContainerClass` |
+| form classes | 6 PHP | `AppForm`, `AppContainer`, `AppReplicator` (kdyby/forms-replicator) and `AppSubmitButton`, with a first-party trait overriding `addContainer`, `addEmail`, `addDynamic`, `addSubmit` and `setDisabled` (the consumer's `ContainerSharedMethods` pattern), `FormFactory` | first-party add-methods with `@orisai-nette-form-adds`, the replicator chain in vendor code, `defaultContainerClass` |
 | helpers | 20 PHP | static and instance helpers adding fields, containers and replicators to a form they are given | interprocedural adds: every helper body is traced once per calling form |
 | grids | 121 PHP, 60 templates | 60 grids over a `BaseGrid` with an event, signals and a filter form | events and their handlers, signals, a filter form no template of the presenter pairs |
 | data grids | 30 PHP, 2 in `lib/` | `lib/datagrid`, a vendor-like data grid (scanned, not analysed) building its inner form in branches and loops, and 30 `DataGrid*Control`s registering twelve columns each with closures | the traces running vendor code: a form built outside the analysed paths |
@@ -217,9 +217,9 @@ and file systems are then alike.
 
 ## Findings snapshot
 
-`expected/` holds the findings of the application at orisai/phpstan-trace d684cb2f598a8303e3738b6b40b625a5cfa50ebf
-(d684cb2), orisai/phpstan-nette c12ed08bfdd1926233066237e5b2992d5a5e2978 (c12ed08) and orisai/phpstan-spaghetti
-f39093669ad03911e04a5314bb6c44708f33963e (f390936) on phpstan/phpstan 2.4.0: 666 findings, one per line, sorted, paths
+`expected/` holds the findings of the application at orisai/phpstan-trace 1ad4e4657f472d3e5dcffc068bafa35e94e38b54
+(1ad4e46), orisai/phpstan-nette dccc7c5ad1d63e1bd1334ea62192468290b916d2 (dccc7c5) and orisai/phpstan-spaghetti
+920eb7d543226f645ed4f8b6a5e2168ecb546717 (920eb7d) on phpstan/phpstan 2.4.0: 666 findings, one per line, sorted, paths
 relative to the application, a message spanning lines joined with a literal `\n`, the identifier in brackets. They are
 split by part (`tools/findings.php`), so a diff shows which part a change touched:
 
