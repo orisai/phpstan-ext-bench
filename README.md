@@ -218,7 +218,7 @@ and file systems are then alike.
 ## Findings snapshot
 
 `expected/` holds the findings of the application at orisai/phpstan-trace 36b0729ae0258e23e06a549ff205e0c004ffc05b
-(36b0729), orisai/phpstan-nette 1c099089ec32623e9a72e62b231d3f51c555ee8b (1c09908) and orisai/phpstan-spaghetti
+(36b0729), orisai/phpstan-nette ea5aaed59a47320b7b59e39698c5bbb302bf44ca (ea5aaed) and orisai/phpstan-spaghetti
 89ed795f0bc615d1b14ae0b3692c29d8100c6480 (89ed795) on phpstan/phpstan 2.4.0: 668 findings, one per line, sorted, paths
 relative to the application, a message spanning lines joined with a literal `\n`, the identifier in brackets. They are
 split by part (`tools/findings.php`), so a diff shows which part a change touched:
