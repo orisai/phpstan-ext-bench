@@ -111,3 +111,4 @@ app/Control/Forms/templates/form9Control.latte:5:Control 'rows.*.remove' on form
 app/Control/Grids/templates/grid0Control.latte:10:Access to property $counter of internal class Latte\Essential\CachingIterator from outside its root namespace Latte. [property.internalClass]
 app/Control/Grids/templates/grid0Control.latte:8:Call to method __construct() of internal class Latte\Essential\CachingIterator from outside its root namespace Latte. [method.internalClass]
 app/Control/Grids/templates/grid0Control.latte:8:Instantiation of internal class Latte\Essential\CachingIterator. [new.internalClass]
+app/Control/templates/menuControl.latte:1:The destination of a template link is not a constant string: the link is not checked. [orisai.nette.link.dynamicDestination]
