@@ -1138,49 +1138,51 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-nette.git",
-                "reference": "a19be63a262d57799fb2d2b992a054c490030766"
+                "reference": "1c099089ec32623e9a72e62b231d3f51c555ee8b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/a19be63a262d57799fb2d2b992a054c490030766",
-                "reference": "a19be63a262d57799fb2d2b992a054c490030766",
+                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/1c099089ec32623e9a72e62b231d3f51c555ee8b",
+                "reference": "1c099089ec32623e9a72e62b231d3f51c555ee8b",
                 "shasum": ""
             },
             "require": {
-                "latte/latte": "^2.11.7 || ~3.0.26 || ^3.1.4",
-                "nette/application": "^3.1.15",
-                "nette/component-model": "^3.0.3 || ^4.0.1",
-                "nette/di": "^3.1.3",
-                "nette/forms": "^3.1.15",
-                "nette/schema": "^1.2.0",
-                "nette/utils": "^3.2.0 || ^4.0.0",
+                "latte/latte": "~2.11.7 || ~3.0.26 || ~3.1.4",
+                "nette/application": "~3.1.15 || ~3.2.0 || ~3.3.0",
+                "nette/component-model": "~3.0.3 || ~3.2.0 || ~4.0.1",
+                "nette/di": "~3.1.3 || ~3.2.0",
+                "nette/forms": "~3.1.15 || ~3.2.0 || ~3.3.0",
+                "nette/schema": "~1.2.0 || ~1.4.0",
+                "nette/utils": "~3.2.0 || ~4.1.0",
                 "orisai/phpstan-trace": "1.x-dev",
                 "php": "7.4 - 8.6",
-                "phpstan/phpstan": "^2.4.0",
+                "phpstan/phpstan": "~2.4.0",
                 "symfony/polyfill-php80": "^1.20"
             },
             "conflict": {
-                "kdyby/forms-replicator": "<2.0.0",
-                "latte/latte": ">=3.2.0"
+                "kdyby/forms-replicator": "<2.0.0 || >=2.1.0 <3.0.0 || >=3.1.0",
+                "nette/caching": "<3.1.4 || >=3.2.0 <3.2.2 || >=3.5.0 <4.0.0 || >=4.1.0",
+                "phpstan/phpstan-nette": "<2.0.8 || >=2.1.0",
+                "shipmonk/dead-code-detector": "<0.15.0 || >=0.16.0 <1.4.2 || >=1.7.0"
             },
             "require-dev": {
                 "brianium/paratest": "^6.11.1",
                 "composer/semver": "^3.6.1",
                 "cweagans/composer-patches": "^1.7.3",
-                "kdyby/forms-replicator": "^2.0.0 || ^3.0.0",
-                "nette/caching": "^3.1.4 || ^4.0.0",
+                "kdyby/forms-replicator": "~2.0.0 || ~3.0.0",
+                "nette/caching": "~3.1.4 || ~3.2.2 || ~3.3.0 || ~3.4.0 || ~4.0.0",
                 "nette/neon": "^3.3.1",
                 "nette/security": "^3.1",
-                "nikic/php-parser": "^5.10.0",
+                "nikic/php-parser": "~5.10.0",
                 "orisai/coding-standard": "^3.11.0",
                 "phpat/phpat": "^0.11.10 || ^0.12.5",
                 "phpstan/extension-installer": "^1.4.4",
                 "phpstan/phpstan-deprecation-rules": "^2.0.7",
-                "phpstan/phpstan-nette": "^2.0.15",
+                "phpstan/phpstan-nette": "~2.0.15",
                 "phpstan/phpstan-phpunit": "^2.1.11",
                 "phpstan/phpstan-strict-rules": "^2.1.3",
                 "phpunit/phpunit": "^9.6.39",
-                "shipmonk/dead-code-detector": "^0.15.0 || ^1.4.2",
+                "shipmonk/dead-code-detector": "~0.15.0 || ~1.4.2 || ~1.5.0 || ~1.6.0",
                 "staabm/annotate-pull-request-from-checkstyle": "^1.8.7",
                 "symfony/process": "^5.4.54 || ^6.4.49 || ^7.4.26"
             },
@@ -1234,7 +1236,7 @@
                 "issues": "https://github.com/orisai/phpstan-nette/issues",
                 "source": "https://github.com/orisai/phpstan-nette/tree/v1.x"
             },
-            "time": "2026-12-21T04:58:04+00:00"
+            "time": "2026-12-21T14:09:58+00:00"
         },
         {
             "name": "orisai/phpstan-spaghetti",
@@ -1242,22 +1244,22 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-spaghetti.git",
-                "reference": "583a0a8b827a7c40a78ef3b302f1d8e69f48e007"
+                "reference": "89ed795f0bc615d1b14ae0b3692c29d8100c6480"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-spaghetti/zipball/583a0a8b827a7c40a78ef3b302f1d8e69f48e007",
-                "reference": "583a0a8b827a7c40a78ef3b302f1d8e69f48e007",
+                "url": "https://api.github.com/repos/orisai/phpstan-spaghetti/zipball/89ed795f0bc615d1b14ae0b3692c29d8100c6480",
+                "reference": "89ed795f0bc615d1b14ae0b3692c29d8100c6480",
                 "shasum": ""
             },
             "require": {
                 "orisai/phpstan-trace": "1.x-dev",
                 "php": "7.4 - 8.6",
-                "phpstan/phpstan": "^2.4.0"
+                "phpstan/phpstan": "~2.4.0"
             },
             "require-dev": {
                 "brianium/paratest": "^6.11.1",
-                "nikic/php-parser": "^5.9.0",
+                "nikic/php-parser": "~5.9.0 || ~5.10.0",
                 "orisai/coding-standard": "^3.11.0",
                 "orisai/phpstan-nette": "1.x-dev",
                 "phpstan/extension-installer": "^1.4.4",
@@ -1313,7 +1315,7 @@
                 "issues": "https://github.com/orisai/phpstan-spaghetti/issues",
                 "source": "https://github.com/orisai/phpstan-spaghetti/tree/v1.x"
             },
-            "time": "2026-12-21T03:20:15+00:00"
+            "time": "2026-12-21T04:47:45+00:00"
         },
         {
             "name": "orisai/phpstan-trace",
@@ -1321,21 +1323,21 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-trace.git",
-                "reference": "858f9537e95e99aef97bedeeeab652e39be8ca32"
+                "reference": "36b0729ae0258e23e06a549ff205e0c004ffc05b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/858f9537e95e99aef97bedeeeab652e39be8ca32",
-                "reference": "858f9537e95e99aef97bedeeeab652e39be8ca32",
+                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/36b0729ae0258e23e06a549ff205e0c004ffc05b",
+                "reference": "36b0729ae0258e23e06a549ff205e0c004ffc05b",
                 "shasum": ""
             },
             "require": {
                 "php": "7.4 - 8.6",
-                "phpstan/phpstan": "^2.4.0"
+                "phpstan/phpstan": "~2.4.0"
             },
             "require-dev": {
                 "brianium/paratest": "^6.11.1",
-                "nikic/php-parser": "^5.10.0",
+                "nikic/php-parser": "~5.10.0",
                 "orisai/coding-standard": "^3.11.0",
                 "phpstan/extension-installer": "^1.4.4",
                 "phpstan/phpstan-deprecation-rules": "^2.0.7",
@@ -1380,7 +1382,7 @@
                 "issues": "https://github.com/orisai/phpstan-trace/issues",
                 "source": "https://github.com/orisai/phpstan-trace/tree/v1.x"
             },
-            "time": "2026-12-21T03:32:14+00:00"
+            "time": "2026-12-21T04:35:43+00:00"
         },
         {
             "name": "phpstan/phpstan",
