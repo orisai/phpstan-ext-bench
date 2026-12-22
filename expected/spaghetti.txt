@@ -91,6 +91,7 @@ scripts/layout/counter0.php:6:Variable $count declared by the file header expect
 scripts/layout/counter1.php:6:Variable $count declared by the file header expects int, null assigned. [orisai.spaghetti.headerVariableAssignType]
 scripts/layout/load1.php:14:Variable $total declared as output by the file header might not be defined at the end of the file. [orisai.spaghetti.headerOutputPossiblyUndefined]
 scripts/layout/load1.php:9:Variable $heading declared as output by the file header expects string, string|null given at the end of the file, written here. [orisai.spaghetti.headerOutputType]
+scripts/layout/row.php:3:Variable $item might not be defined. [variable.undefined]
 scripts/legacy0.php:27:Form field 'name' (Nette\Forms\Controls\TextInput) reads back any scalar the value written here may be, which its read type may not allow. [orisai.nette.forms.possiblyWriteWiderThanRead]
 scripts/legacy0.php:33:Casting to string something that's already string. [cast.useless]
 scripts/legacy1.php:27:Form field 'name' (Nette\Forms\Controls\TextInput) reads back any scalar the value written here may be, which its read type may not allow. [orisai.nette.forms.possiblyWriteWiderThanRead]
