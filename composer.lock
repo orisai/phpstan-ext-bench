@@ -1138,12 +1138,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-nette.git",
-                "reference": "78eaac0ff10ed1144c818af5834e254396b3f48e"
+                "reference": "fa433261dcf3be63d94c1aa01d1d982d575a99e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/78eaac0ff10ed1144c818af5834e254396b3f48e",
-                "reference": "78eaac0ff10ed1144c818af5834e254396b3f48e",
+                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/fa433261dcf3be63d94c1aa01d1d982d575a99e4",
+                "reference": "fa433261dcf3be63d94c1aa01d1d982d575a99e4",
                 "shasum": ""
             },
             "require": {
@@ -1239,7 +1239,7 @@
                 "issues": "https://github.com/orisai/phpstan-nette/issues",
                 "source": "https://github.com/orisai/phpstan-nette/tree/v1.x"
             },
-            "time": "2026-12-26T16:01:02+00:00"
+            "time": "2026-12-26T22:10:50+00:00"
         },
         {
             "name": "orisai/phpstan-spaghetti",
@@ -1247,12 +1247,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-spaghetti.git",
-                "reference": "fb3ce6d29f13f50f4b26aa88992fb0aef6e7e44b"
+                "reference": "a8ceb82b37d311a3534cc7d60aab01a243c5de30"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-spaghetti/zipball/fb3ce6d29f13f50f4b26aa88992fb0aef6e7e44b",
-                "reference": "fb3ce6d29f13f50f4b26aa88992fb0aef6e7e44b",
+                "url": "https://api.github.com/repos/orisai/phpstan-spaghetti/zipball/a8ceb82b37d311a3534cc7d60aab01a243c5de30",
+                "reference": "a8ceb82b37d311a3534cc7d60aab01a243c5de30",
                 "shasum": ""
             },
             "require": {
@@ -1318,7 +1318,7 @@
                 "issues": "https://github.com/orisai/phpstan-spaghetti/issues",
                 "source": "https://github.com/orisai/phpstan-spaghetti/tree/v1.x"
             },
-            "time": "2026-12-26T19:14:16+00:00"
+            "time": "2026-12-26T22:10:50+00:00"
         },
         {
             "name": "orisai/phpstan-trace",
@@ -1326,12 +1326,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-trace.git",
-                "reference": "8e1aa814c3c9e3d25f9daabe7489600f53151908"
+                "reference": "9bc9d36c0e05eca47d76367322c12c0abfee6600"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/8e1aa814c3c9e3d25f9daabe7489600f53151908",
-                "reference": "8e1aa814c3c9e3d25f9daabe7489600f53151908",
+                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/9bc9d36c0e05eca47d76367322c12c0abfee6600",
+                "reference": "9bc9d36c0e05eca47d76367322c12c0abfee6600",
                 "shasum": ""
             },
             "require": {
@@ -1385,7 +1385,7 @@
                 "issues": "https://github.com/orisai/phpstan-trace/issues",
                 "source": "https://github.com/orisai/phpstan-trace/tree/v1.x"
             },
-            "time": "2026-12-26T17:37:37+00:00"
+            "time": "2026-12-26T20:59:12+00:00"
         },
         {
             "name": "phpstan/phpstan",
