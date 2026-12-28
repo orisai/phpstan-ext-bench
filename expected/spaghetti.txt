@@ -1,4 +1,3 @@
-scripts/bootstrap.php:4:Included file container-loader.php is outside the analysed paths: what it does is not followed. [orisai.spaghetti.includedFileNotAnalysed]
 scripts/forms/built/handler.php:11:Dumped type: Nette\Forms\Controls\TextInput [phpstan.dumpType]
 scripts/forms/built/handler.php:5:Dumped type: Nette\Forms\Form [phpstan.dumpType]
 scripts/forms/built/handler.php:6:Dumped type: Nette\ComponentModel\IComponent [phpstan.dumpType]
