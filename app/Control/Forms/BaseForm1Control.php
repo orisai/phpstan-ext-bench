@@ -7,7 +7,7 @@ use Gen\Forms\AppContainer;
 use Gen\Forms\AppForm;
 use Gen\Forms\FormFactory;
 
-abstract class BaseForm1Control extends BaseControl
+/** @orisai-nette-component-scope parent write form */ abstract class BaseForm1Control extends BaseControl
 {
 
 	protected FormFactory $formFactory;

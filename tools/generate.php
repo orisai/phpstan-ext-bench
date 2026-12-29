@@ -141,9 +141,9 @@ trait SharedMethods
 
 }
 PHP);
-w("$a/Forms/AppForm.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Forms;\n\nclass AppForm extends \\Nette\\Application\\UI\\Form\n{\n\n\tuse SharedMethods;\n\n}\n");
-w("$a/Forms/AppContainer.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Forms;\n\nfinal class AppContainer extends \\Nette\\Forms\\Container\n{\n\n\tuse SharedMethods;\n\n}\n");
-w("$a/Forms/AppReplicator.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Forms;\n\nfinal class AppReplicator extends \\Kdyby\\Replicator\\Container\n{\n\n\tuse SharedMethods;\n\n}\n");
+w("$a/Forms/AppForm.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Forms;\n\n/** @orisai-nette-component-generic */\nclass AppForm extends \\Nette\\Application\\UI\\Form\n{\n\n\tuse SharedMethods;\n\n}\n");
+w("$a/Forms/AppContainer.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Forms;\n\n/** @orisai-nette-component-generic */\nfinal class AppContainer extends \\Nette\\Forms\\Container\n{\n\n\tuse SharedMethods;\n\n}\n");
+w("$a/Forms/AppReplicator.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Forms;\n\n/** @orisai-nette-component-generic */\nfinal class AppReplicator extends \\Kdyby\\Replicator\\Container\n{\n\n\tuse SharedMethods;\n\n}\n");
 w("$a/Forms/AppSubmitButton.php", <<<'PHP'
 <?php declare(strict_types = 1);
 
@@ -438,7 +438,7 @@ PHP,
 PHP,
 ];
 for ($b = 0; $b < $B; $b++) {
-	w("$a/Control/Forms/BaseForm{$b}Control.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control\\Forms;\n\nuse Gen\\Control\\BaseControl;\nuse Gen\\Forms\\AppContainer;\nuse Gen\\Forms\\AppForm;\nuse Gen\\Forms\\FormFactory;\n\nabstract class BaseForm{$b}Control extends BaseControl\n{\n\n\tprotected FormFactory \$formFactory;\n\n\tpublic function __construct(FormFactory \$formFactory)\n\t{\n\t\t\$this->formFactory = \$formFactory;\n\t}\n\n" . $baseBodies[$b] . "\n\n}\n");
+	w("$a/Control/Forms/BaseForm{$b}Control.php", "<?php declare(strict_types = 1);\n\nnamespace Gen\\Control\\Forms;\n\nuse Gen\\Control\\BaseControl;\nuse Gen\\Forms\\AppContainer;\nuse Gen\\Forms\\AppForm;\nuse Gen\\Forms\\FormFactory;\n\n/** @orisai-nette-component-scope parent write form */ abstract class BaseForm{$b}Control extends BaseControl\n{\n\n\tprotected FormFactory \$formFactory;\n\n\tpublic function __construct(FormFactory \$formFactory)\n\t{\n\t\t\$this->formFactory = \$formFactory;\n\t}\n\n" . $baseBodies[$b] . "\n\n}\n");
 }
 
 // ---------------------------------------------------------------- form controls

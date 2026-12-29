@@ -2,6 +2,7 @@
 
 namespace Gen\Forms;
 
+/** @orisai-nette-component-generic */
 final class AppReplicator extends \Kdyby\Replicator\Container
 {
 

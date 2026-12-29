@@ -2,6 +2,7 @@
 
 namespace Gen\Forms;
 
+/** @orisai-nette-component-generic */
 class AppForm extends \Nette\Application\UI\Form
 {
 
