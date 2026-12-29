@@ -1138,12 +1138,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-nette.git",
-                "reference": "b34465f6f4b6054c30c8f5d7fcebe9a8943591a5"
+                "reference": "4dc3d0435d0e34aef994e9dac97f770158c1b992"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/b34465f6f4b6054c30c8f5d7fcebe9a8943591a5",
-                "reference": "b34465f6f4b6054c30c8f5d7fcebe9a8943591a5",
+                "url": "https://api.github.com/repos/orisai/phpstan-nette/zipball/4dc3d0435d0e34aef994e9dac97f770158c1b992",
+                "reference": "4dc3d0435d0e34aef994e9dac97f770158c1b992",
                 "shasum": ""
             },
             "require": {
@@ -1153,7 +1153,7 @@
                 "nette/di": "~3.1.3 || ~3.2.0",
                 "nette/forms": "~3.1.15 || ~3.2.0 || ~3.3.0",
                 "nette/schema": "~1.2.0 || ~1.3.0 || ~1.4.0",
-                "nette/utils": "~3.2.0 || ~4.0.0 || ~4.1.0",
+                "nette/utils": "~3.2.5 || ~4.0.0 || ~4.1.0",
                 "orisai/phpstan-trace": "1.x-dev",
                 "php": "7.4 - 8.6",
                 "phpstan/phpstan": "~2.4.0",
@@ -1162,7 +1162,7 @@
             "conflict": {
                 "kdyby/forms-replicator": "<2.0.0 || >=2.1.0 <3.0.0 || >=3.1.0",
                 "nette/caching": "<3.1.4 || >=3.2.0 <3.2.2 || >=3.5.0 <4.0.0 || >=4.1.0",
-                "phpstan/phpstan-nette": "<2.0.8 || >=2.1.0",
+                "phpstan/phpstan-nette": "<2.0.15 || >=2.1.0",
                 "shipmonk/dead-code-detector": "<0.15.0 || >=0.16.0 <1.4.2 || >=1.7.0",
                 "ublaboo/datagrid": "<6.10.0 || >=6.11.0 <7.0.0 || >=7.4.0"
             },
@@ -1239,7 +1239,7 @@
                 "issues": "https://github.com/orisai/phpstan-nette/issues",
                 "source": "https://github.com/orisai/phpstan-nette/tree/v1.x"
             },
-            "time": "2026-12-29T04:18:58+00:00"
+            "time": "2026-12-29T07:26:05+00:00"
         },
         {
             "name": "orisai/phpstan-spaghetti",

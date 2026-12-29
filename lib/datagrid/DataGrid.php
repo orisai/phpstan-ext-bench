@@ -7,7 +7,7 @@ use Nette\Forms\Container;
 use Nette\Forms\Controls\SubmitButton;
 use Nette\Forms\Form;
 
-class DataGrid extends Control
+/** @orisai-nette-component-scope parent read form */ class DataGrid extends Control
 {
 
 	/** @var array<string, Column> */
