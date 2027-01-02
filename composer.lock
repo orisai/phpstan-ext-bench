@@ -1326,12 +1326,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/orisai/phpstan-trace.git",
-                "reference": "0ac538b680b5b86fcf4185e67614d4a6aac4f7e4"
+                "reference": "9d4f3d349e7a46b2278f45e7550ad7007a675579"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/0ac538b680b5b86fcf4185e67614d4a6aac4f7e4",
-                "reference": "0ac538b680b5b86fcf4185e67614d4a6aac4f7e4",
+                "url": "https://api.github.com/repos/orisai/phpstan-trace/zipball/9d4f3d349e7a46b2278f45e7550ad7007a675579",
+                "reference": "9d4f3d349e7a46b2278f45e7550ad7007a675579",
                 "shasum": ""
             },
             "require": {
@@ -1385,7 +1385,7 @@
                 "issues": "https://github.com/orisai/phpstan-trace/issues",
                 "source": "https://github.com/orisai/phpstan-trace/tree/v1.x"
             },
-            "time": "2027-01-02T04:42:49+00:00"
+            "time": "2027-01-02T06:45:46+00:00"
         },
         {
             "name": "phpstan/phpstan",
